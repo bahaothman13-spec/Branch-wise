@@ -9,4 +9,6 @@ backend/uploads/
 *.log
 desktop.ini
 .DS_Store
+.tmp/
+backend/certs/
 
