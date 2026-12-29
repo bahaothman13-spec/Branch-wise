@@ -1,1 +1,0 @@
-"""BranchWise suppliers components."""
