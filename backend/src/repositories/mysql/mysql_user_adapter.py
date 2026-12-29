@@ -1,6 +1,6 @@
 """Opt-in MySQL UserRepository for local BranchWise integration.
 
-Scope: branchwise_test, development only. All business and actor IDs come from
+All business and actor IDs come from
 trusted authentication context. Writes use transactions and tenant-scoped SQL.
 """
 from __future__ import annotations
@@ -9,7 +9,6 @@ import json
 import uuid
 
 from sqlalchemy import text
-from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from src.rules.account_settings_rules import AccountRecord
@@ -151,6 +150,9 @@ def _db_error(exc, *, duplicate_email=False):
 
 class MySQLUserRepository:
     """Implements every UserRepository method with real MySQL transactions."""
+    is_persistent = True
+    is_shared = True
+
 
     def list_users(self, *, actor):
         bid, _ = _scope(actor)
@@ -328,12 +330,10 @@ class MySQLUserRepository:
             _db_error(exc)
 
 
-def install_local_mysql_users(app):
-    """Enable real user persistence on branchwise in development only."""
-    url = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
-    if (url.drivername != "mysql+mysqlconnector" or url.database != "branchwise"
-            or app.config.get("APP_ENV") != "development"):
-        raise ValueError("User adapter is restricted to local branchwise development.")
+def install_mysql_users(app):
+    """Enable user persistence in the configured MySQL database."""
+    from src.config.mysql_backend import require_mysql_backend
+    require_mysql_backend(app)
     if app.extensions.get("branchwise.branch_repository") is None:
         raise ValueError("Install MySQL branch repository before the user repository.")
     install_user_repository(app, MySQLUserRepository())

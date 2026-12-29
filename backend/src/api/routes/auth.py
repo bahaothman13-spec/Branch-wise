@@ -16,6 +16,7 @@ from src.core.request_validation import (
     read_json_object,
     required_string_error,
     validate_allowed_fields,
+    field_length_errors,
 )
 from src.core.session_auth import (
     SESSION_AUTH_EXTENSION,
@@ -53,6 +54,7 @@ def register():
     errors = {}
     required_fields = ("owner_name", "business_name", "email", "password")
     errors.update(validate_allowed_fields(data, required_fields))
+    errors.update(field_length_errors(data, {"owner_name": 160, "business_name": 160}))
 
     for field in required_fields:
         field_error = required_string_error(data, field)

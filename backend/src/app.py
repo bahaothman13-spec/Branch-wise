@@ -15,7 +15,8 @@ from src.api.routes.operations import operations_bp
 from src.api.routes.users import users_bp
 from src.core.response_helpers import error_response
 from src.core.rate_limiting import LoginRateLimitConfig
-from src.config.database import ENV_FILE, db, get_database_uri, migrate
+from src.config.database import ENV_FILE, db, get_database_uri, get_engine_options, migrate
+from pathlib import Path
 
 
 DEFAULT_MAX_CONTENT_LENGTH = 1024 * 1024
@@ -102,6 +103,14 @@ def _validate_security_config(config):
             raise ValueError(
                 "Production cannot use an in-memory SQLite database."
             )
+        if database_url.drivername != "mysql+mysqlconnector":
+            raise ValueError("Production requires MySQL persistence.")
+        tls = config["SQLALCHEMY_ENGINE_OPTIONS"].get("connect_args", {})
+        ca_file = tls.get("ssl_ca")
+        if (tls.get("ssl_verify_cert") is not True
+                or tls.get("ssl_verify_identity") is not True
+                or not ca_file or not Path(ca_file).is_file()):
+            raise ValueError("Production requires a valid DB_SSL_CA file and verified MySQL TLS.")
 
         secret_key = config.get("SECRET_KEY")
         if isinstance(secret_key, str):
@@ -133,7 +142,7 @@ def create_app(config=None):
         LOGIN_RATE_LIMIT_WINDOW_SECONDS=15 * 60,
         SQLALCHEMY_DATABASE_URI=database_uri,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
-        SQLALCHEMY_ENGINE_OPTIONS={"pool_pre_ping": True},
+        SQLALCHEMY_ENGINE_OPTIONS=get_engine_options(database_uri),
     )
     if config is not None:
         app.config.update(config)

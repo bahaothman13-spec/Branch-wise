@@ -1,7 +1,8 @@
 # BranchWise
 
 مشروع إدارة الفروع والمخزون والمبيعات. البداية الأساسية هي `frontend/index.html`.
-الواجهة والـAPI يعملان من نفس عنوان Flask.
+الفرونت يعمل مستقلًا على Vercel، والـAPI على Render، وقاعدة MySQL على Aiven.
+Vercel يمرّر `/api` إلى Render حتى تبقى الجلسات وCSRF متوافقة في المتصفح.
 
 ## هيكل المشروع
 
@@ -19,7 +20,9 @@ Branch-wise/
 │       └── branchwise-icon.svg
 ├── backend/
 │   ├── run.py                   # أمر التشغيل الأساسي
+│   ├── wsgi.py                  # تشغيل API على Render
 │   ├── requirements.txt
+│   ├── requirements-production.txt
 │   ├── .env.example
 │   ├── dev/                     # أوامر التطوير السابقة
 │   └── src/
@@ -48,7 +51,7 @@ Branch-wise/
 
 ## التشغيل المحلي
 
-يتطلب Python 3.11 أو أحدث وMySQL محليًا. يحتاج فحص JavaScript إلى Node.js.
+يتطلب Python 3.11 أو أحدث وMySQL. يحتاج فحص JavaScript إلى Node.js.
 نفّذ من جذر المشروع:
 
 ```powershell
@@ -57,8 +60,9 @@ python -m venv .venv
 Copy-Item backend\.env.example backend\.env
 ```
 
-عدّل `backend/.env` ببيانات MySQL المحلية. الإعدادات المدعومة حاليًا:
-`DB_NAME=branchwise` و`APP_ENV=development`. ولّد قيمة `SECRET_KEY` وضعها في الملف:
+عدّل `backend/.env` ببيانات MySQL واسم قاعدة البيانات الفعلي، مع
+`APP_ENV=development` و`SESSION_COOKIE_SECURE=False` محليًا.
+ولّد قيمة `SECRET_KEY` وضعها في الملف:
 
 ```powershell
 .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
@@ -71,10 +75,15 @@ Copy-Item backend\.env.example backend\.env
 .\.venv\Scripts\python.exe backend\run.py
 ```
 
-أو افتح `RUN_WEB.cmd`، ثم افتح <http://127.0.0.1:5000/>.
-افتح الواجهة من Flask، لأن الطلبات والجلسات تعتمد على عنوان الباك نفسه.
-المسارات الأساسية هي `/index.html` و`/pages/dashboard.html` وغيرها.
-الروابط القديمة مثل `/dashboard.html` و`/api/ui/dashboard.html` تتحول للمسار الجديد.
+هذا يشغّل الـAPI فقط: <http://127.0.0.1:5000/api/health>.
+في نافذة ثانية شغّل الفرونت:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\serve_frontend.py
+```
+
+افتح <http://127.0.0.1:5500/>. الطلبات تمر من `/api` إلى الباك على 5000.
+لا يكفي Live Server لطلبات API لأنه لا يقدم هذا الـproxy.
 
 ## التحقق قبل الرفع
 
@@ -82,9 +91,12 @@ Copy-Item backend\.env.example backend\.env
 .\.venv\Scripts\python.exe scripts\check_project.py
 # بعد ضبط backend/.env، فحص اتصال قراءة فقط:
 .\.venv\Scripts\python.exe scripts\check_project.py --database
+# تدقيق SQL قراءة فقط عبر EXPLAIN:
+.\.venv\Scripts\python.exe scripts\audit_database.py
 ```
 
-ترتيب المصدر وفحوص الربط مكتملة. **نسخة الإنتاج تحتاج أعمالًا إضافية قبل الرفع**؛
-راجع [حالة الجاهزية](docs/READINESS.md) و[شرح الربط](docs/ARCHITECTURE.md).
+راجع [خطوات النشر المنفصل](docs/DEPLOYMENT.md) و[تقرير تدقيق قاعدة البيانات](docs/DATABASE_AUDIT.md).
+يلزم وضع رابط Render الفعلي في `frontend/vercel.json`؛ الوجهة الحالية `.invalid` مؤقتة.
+لم يتم رفع أو استيراد شيء على خدماتك الخارجية.
 ملفات `.env` وبيئة Python وصور المنتجات الخاصة مستثناة من Git.
 

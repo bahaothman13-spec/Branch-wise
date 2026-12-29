@@ -43,7 +43,7 @@ def main():
             print(f"Database check failed: {type(error).__name__}. Check local backend/.env.")
             return 1
         print("MySQL read-only connection passed.")
-    print("Source checks passed. Production blockers are documented in docs/READINESS.md.")
+    print("Source checks passed. Deployment instructions: docs/DEPLOYMENT.md.")
     return 0
 
 

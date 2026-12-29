@@ -1,10 +1,9 @@
-"""Owner-only transactional business settings backed by MySQL (local test DB)."""
+"""Owner-only transactional business settings backed by configured MySQL."""
 from __future__ import annotations
 
 import json
 import uuid
 from sqlalchemy import text
-from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 
 from src.rules.account_settings_rules import BusinessSettingsRecord
@@ -45,6 +44,9 @@ def _read(con, bid):
 
 
 class MySQLBusinessSettingsRepository:
+    is_persistent = True
+    is_shared = True
+
     def get_own_business_settings(self, *, actor):
         try:
             with db.engine.connect() as con:
@@ -77,10 +79,8 @@ class MySQLBusinessSettingsRepository:
             raise RepositoryPersistenceError("Business settings update failed.") from exc
 
 
-def install_local_mysql_business_settings(app):
-    url=make_url(app.config["SQLALCHEMY_DATABASE_URI"])
-    if (url.drivername != "mysql+mysqlconnector" or url.database != "branchwise"
-            or app.config.get("APP_ENV") != "development"):
-        raise ValueError("Business settings adapter is restricted to branchwise development.")
+def install_mysql_business_settings(app):
+    from src.config.mysql_backend import require_mysql_backend
+    require_mysql_backend(app)
     install_business_settings_repository(app,MySQLBusinessSettingsRepository())
     return app

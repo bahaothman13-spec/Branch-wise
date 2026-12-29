@@ -1,4 +1,4 @@
-"""MySQL BranchRepository for BranchWise local integration (branchwise_test only).
+"""MySQL BranchRepository for the configured BranchWise database.
 
 Explicit opt-in. Uses authenticated server-side actor identity for tenant/creator.
 No schema creation and no arbitrary SQL from request values.
@@ -6,7 +6,6 @@ No schema creation and no arbitrary SQL from request values.
 from __future__ import annotations
 
 from sqlalchemy import text
-from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from src.config.database import db
@@ -53,6 +52,9 @@ def _record(row):
 
 class MySQLBranchRepository:
     """Tenant-safe, transactional branch management operations."""
+    is_persistent = True
+    is_shared = True
+
 
     def list_branches(self, *, actor):
         business_id, _ = _require_owner(actor)
@@ -176,11 +178,9 @@ class MySQLBranchRepository:
             raise RepositoryPersistenceError("Could not deactivate branch.") from exc
 
 
-def install_local_mysql_branches(app):
-    """Opt into real branch persistence only for local test DB."""
-    url = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
-    if (url.drivername != "mysql+mysqlconnector" or url.database != "branchwise"
-            or app.config.get("APP_ENV") != "development"):
-        raise ValueError("Branch adapter is restricted to local branchwise development.")
+def install_mysql_branches(app):
+    """Install real branch persistence for the configured MySQL database."""
+    from src.config.mysql_backend import require_mysql_backend
+    require_mysql_backend(app)
     install_branch_repository(app, MySQLBranchRepository())
     return app

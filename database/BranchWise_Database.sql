@@ -1,13 +1,10 @@
--- BranchWise reconciliation candidate — November 20, 2026.
--- Consolidates prior repairs and closes the documented transfer, approval,
--- supplier price, audit and idempotency storage gaps.
--- Intended ONLY for a clean, EMPTY MySQL 8.0.16+ instance/database.
--- This is NOT an in-place migration, and it has NOT been executed on MySQL.
--- See BranchWise_SCHEMA_VALIDATION_AND_INTEGRATION.md before importing.
+-- BranchWise schema for a new, EMPTY MySQL 8.0.16+ database.
+-- Validated on isolated MySQL 9.7.1 on 2026-12-29.
+-- 37 tables and 8 append-only triggers; not an in-place migration.
+-- See docs/DATABASE_AUDIT.md and docs/DEPLOYMENT.md before importing.
 
-CREATE DATABASE IF NOT EXISTS branchwise
-    CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE branchwise;
+-- Select the empty target database in your SQL client before importing.
+-- No CREATE DATABASE / USE statements: supports Aiven defaultdb or a chosen name.
 SET time_zone = '+00:00';
 
 -- Repair step 3: monetary persistence contract matching Backend D-05.
@@ -133,6 +130,15 @@ CREATE TABLE auth_sessions (
         ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+-- Atomic, shared login attempt counters across API workers.
+CREATE TABLE login_rate_limits (
+    bucket_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    attempts INT UNSIGNED NOT NULL DEFAULT 0,
+    expires_at DATETIME(6) NOT NULL,
+    PRIMARY KEY (bucket_key),
+    KEY idx_login_rate_limits_expiry (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 -- 5. Append-only audit log of account changes; no password/hash in JSON.
 CREATE TABLE user_account_audit (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -173,7 +179,6 @@ CREATE TABLE user_account_audit (
 -- * Audit rows should never be updated/deleted; restrict DB privileges accordingly.
 -- * Keep app DB connections in UTC; never store plaintext passwords or raw tokens.
 
-USE branchwise;
 SET time_zone = '+00:00';
 
 -- 6. Product categories belong to one business.

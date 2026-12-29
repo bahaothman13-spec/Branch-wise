@@ -35,7 +35,6 @@ from src.rules.inventory_movement_rules import (ProposedInventoryMovement, Movem
 from src.rules.product_overview_rules import (BranchOverviewContext, ProductOverviewVariantRecord,
     BranchInventoryRecord, InventoryMovementHistoryRecord)
 from src.rules.variant_rules import ProductContext, ProductVariantContext
-from sqlalchemy.engine import make_url
 
 
 def _rows(con, sql, **params):
@@ -278,6 +277,9 @@ def _unavailable(*args,**kwargs):
 
 
 class MySQLOperationsRepository:
+    is_persistent = True
+    is_shared = True
+
 
     def replay_committed(self,*,actor,idempotency_request,permission):
         idem=idempotency_request
@@ -563,8 +565,7 @@ class MySQLOperationsRepository:
             return {'data':_catalog_request_data(_catalog_request_row(con,actor,bid,request_id))}
 
 
-def install_local_mysql_operations(app):
-    url=make_url(app.config['SQLALCHEMY_DATABASE_URI'])
-    if app.config['APP_ENV']!='development' or url.drivername!='mysql+mysqlconnector' or url.database!='branchwise' or url.host not in ('localhost','127.0.0.1','::1'):
-        raise ValueError('Local operations adapter requires development + local branchwise.')
+def install_mysql_operations(app):
+    from src.config.mysql_backend import require_mysql_backend
+    require_mysql_backend(app)
     return install_operations_repository(app,MySQLOperationsRepository())

@@ -11,6 +11,20 @@ EMAIL_DOMAIN_LABEL = re.compile(
 )
 
 
+def field_length_errors(data, character_limits, *, byte_limits=None):
+    """Keep accepted strings within their MySQL VARCHAR/TEXT storage limits."""
+    errors = {}
+    for field, limit in character_limits.items():
+        value = data.get(field)
+        if isinstance(value, str) and len(value.strip()) > limit:
+            errors[field] = f"Must be at most {limit} characters."
+    for field, limit in (byte_limits or {}).items():
+        value = data.get(field)
+        if isinstance(value, str) and len(value.strip().encode("utf-8")) > limit:
+            errors[field] = f"Must be at most {limit} UTF-8 bytes."
+    return errors
+
+
 def read_json_object():
     """Return a JSON object or a short message suitable for an API response."""
     if not request.is_json:

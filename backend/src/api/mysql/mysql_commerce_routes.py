@@ -1,6 +1,6 @@
 """Authenticated MySQL supplier, purchase-order and receipt routes.
 
-Local integration layer for BranchWise 36-table MySQL schema. No schema creation.
+Persistence layer for the BranchWise MySQL schema. No schema creation.
 All read/write queries derive tenant/branch/actor from the verified session.
 Receiving is transactional, quantity-checked, idempotent and ledger-backed.
 """
@@ -18,6 +18,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from src.config.database import db
 from src.core.permissions import Role, SUPPLIERS_VIEW, SUPPLIERS_MANAGE, PURCHASES_MANAGE, PURCHASES_MANAGE_AUTHORIZED
 from src.core.request_validation import read_json_object
+from src.core.request_validation import field_length_errors
 from src.core.response_helpers import error_response, json_response
 from src.core.session_auth import require_authenticated_session
 from src.modules.suppliers.supplier_validation import OPTIONAL_FIELDS, validate_supplier_input
@@ -97,6 +98,7 @@ def _supplier_validate(data, *, partial=False):
     for k,v in data.items():
         if k not in _S_FIELDS:continue
         if isinstance(v,str) and len(v.strip())>_S_LIMITS[k]:errors[k]=f"Maximum {_S_LIMITS[k]} characters."
+    errors.update(field_length_errors(data, {}, byte_limits={"notes": 65535}))
     return errors
 
 

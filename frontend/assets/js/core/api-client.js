@@ -1,6 +1,6 @@
 "use strict";
 
-/* Same-origin authenticated API transport; no local data fallback. */
+/* /api is proxied to the independently deployed backend by Vercel (or the local proxy). */
 (() => {
   const settings = Object.freeze({
     mode: "api",

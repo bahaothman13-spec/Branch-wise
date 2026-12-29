@@ -17,6 +17,7 @@ from src.repositories.contracts import (
 from src.core.request_validation import parse_positive_integer_id, read_json_object, validate_allowed_fields
 from src.core.response_helpers import error_response, json_response
 from src.core.session_auth import require_authenticated_session
+from src.core.request_validation import field_length_errors
 
 
 branches_bp = Blueprint("branches", __name__, url_prefix="/api/branches")
@@ -79,6 +80,8 @@ def _branch_body(*, partial):
         return None, error_response(json_error, status_code=400)
     fields = _EDITABLE_FIELDS
     errors = validate_allowed_fields(data, fields)
+    errors.update(field_length_errors(data, {"name": 120, "address": 255, "phone": 30},
+                                      byte_limits={"notes": 65535}))
     if partial and not data:
         errors["body"] = "Provide at least one branch field to update."
     if "name" not in data:

@@ -29,6 +29,7 @@ from src.core.request_validation import (
     read_json_object,
     required_string_error,
     validate_allowed_fields,
+    field_length_errors,
 )
 from src.core.response_helpers import error_response, json_response
 from src.core.session_auth import require_authenticated_session
@@ -44,6 +45,7 @@ _MAX_PASSWORD_LENGTH = 1024
 
 def _partial_text_errors(data, allowed_fields):
     errors = validate_allowed_fields(data, allowed_fields)
+    errors.update(field_length_errors(data, {"name": 160, "business_name": 160}))
     if not data:
         errors["body"] = "At least one editable field is required."
 

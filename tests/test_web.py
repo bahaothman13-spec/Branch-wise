@@ -19,7 +19,7 @@ def client():
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SECRET_KEY": "test-key-only-" * 4,
         "SESSION_COOKIE_SECURE": False,
-    }, with_mysql=False)
+    }, with_mysql=False, serve_frontend=True)
     return app.test_client()
 
 
@@ -136,7 +136,7 @@ def test_full_mysql_app_registers_features_without_opening_database():
         "SQLALCHEMY_DATABASE_URI": "mysql+mysqlconnector://test:unused@127.0.0.1/branchwise",
         "SECRET_KEY": "test-only-configuration-" * 3,
         "SESSION_COOKIE_SECURE": False,
-    })
+    }, serve_frontend=True)
     assert len(list(app.url_map.iter_rules())) > 70
     client = app.test_client()
     assert client.get("/").status_code == 200
@@ -145,11 +145,35 @@ def test_full_mysql_app_registers_features_without_opening_database():
     assert client.get("/api/health").json == {"status": "ok"}
 
 
-def test_production_stays_blocked_until_adapters_are_ready():
-    with pytest.raises(ValueError, match="not for staging or production"):
+def test_production_requires_verified_database_tls():
+    with pytest.raises(ValueError, match="DB_SSL_CA"):
         create_app({
             "APP_ENV": "production", "DEBUG": False,
             "SQLALCHEMY_DATABASE_URI": "mysql+mysqlconnector://test:unused@127.0.0.1/branchwise",
             "SECRET_KEY": "test-only-configuration-" * 3,
             "SESSION_COOKIE_SECURE": True,
         })
+
+
+def test_api_is_independent_from_frontend():
+    app = create_app({"APP_ENV": "test", "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"},
+                     with_mysql=False)
+    client = app.test_client()
+    assert client.get("/api/health").json == {"status": "ok"}
+    assert client.get("/").status_code == 404
+    assert client.get("/index.html").status_code == 404
+    assert client.get("/assets/js/core/api-client.js").status_code == 404
+
+
+def test_production_accepts_remote_aiven_schema_with_verified_tls(tmp_path):
+    ca = tmp_path / "ca.pem"
+    ca.write_text("test placeholder; never used to connect")
+    app = create_app({
+        "APP_ENV": "production", "DEBUG": False, "SESSION_COOKIE_SECURE": True,
+        "SECRET_KEY": "test-only-configuration-" * 3,
+        "SQLALCHEMY_DATABASE_URI": "mysql+mysqlconnector://test:unused@mysql.example.aivencloud.com:12345/defaultdb",
+        "SQLALCHEMY_ENGINE_OPTIONS": {"connect_args": {
+            "ssl_ca": str(ca), "ssl_verify_cert": True, "ssl_verify_identity": True,
+        }},
+    })
+    assert app.test_client().get("/api/health").status_code == 200

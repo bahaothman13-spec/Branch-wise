@@ -1,21 +1,18 @@
-"""MySQL-backed BranchWise auth + session adapters for local integration tests.
+"""MySQL-backed accounts and durable sessions for local or Aiven databases.
 
-Designed for the reconciled 36-table `branchwise` schema including the
-`auth_sessions.csrf_token_digest` column. Never auto-creates SQL tables.
+The current schema includes auth_sessions.csrf_token_digest and shared
+login_rate_limits. Schema installation is an explicit deployment step.
 """
 
 from __future__ import annotations
 
 import hashlib
 import hmac
-import threading
-import time
 from datetime import datetime, timezone
 from typing import Optional
 
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.engine import make_url
 
 from src.core.auth_workflows import (
     AuthAccount, AuthPersistenceError, DuplicateEmailError,
@@ -25,6 +22,9 @@ from src.config.database import db
 from src.core.permissions import AuthenticatedPrincipal, ROLE_PERMISSIONS, Role
 from src.core.rate_limiting import RateLimitDecision, install_login_rate_limiter
 from src.core.session_auth import SessionRecord, TrustedSessionUser, install_session_auth
+from src.config.mysql_backend import require_mysql_backend
+from src.repositories.mysql.mysql_rate_limit_store import MySQLRateLimitStore
+from src.core.rate_limiting import LoginRateLimitConfig
 
 
 _DB_ROLE_MAP = {
@@ -78,6 +78,8 @@ _SELECT_TRUSTED_USER = text("""
 
 class MySQLAuthRepository:
     """Durable account repository. Atomic business+owner registration."""
+    is_shared = True
+
 
     is_persistent = True
 
@@ -231,36 +233,9 @@ class MySQLSessionStore:
             )
 
 
-class LocalOnlyRateLimitStore:
-    """Atomic within one process; NOT persistent or suitable for production."""
-
-    def __init__(self):
-        self._lock = threading.Lock()
-        self._buckets = {}
-
-    def consume(self, key: str, *, limit: int, window_seconds: int) -> RateLimitDecision:
-        now = time.monotonic()
-        with self._lock:
-            count, expires_at = self._buckets.get(key, (0, now + window_seconds))
-            if now >= expires_at:
-                count, expires_at = 0, now + window_seconds
-            count += 1
-            self._buckets[key] = (count, expires_at)
-        allowed = count <= limit
-        return RateLimitDecision(
-            allowed=allowed,
-            remaining=max(limit - count, 0),
-            retry_after_seconds=0 if allowed else max(1, int(expires_at - now + 0.999)),
-        )
-
-
-def install_local_mysql_auth(app):
-    """Opt-in only. Scope is strictly the local branchwise_test database."""
-    url = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
-    if url.drivername != "mysql+mysqlconnector" or url.database != "branchwise":
-        raise ValueError("This local integration runner only supports branchwise on MySQL.")
-    if app.config.get("APP_ENV") != "development":
-        raise ValueError("This integration runner is not for staging or production.")
+def install_mysql_auth(app):
+    """Install persistent auth, sessions and shared MySQL login counters."""
+    require_mysql_backend(app)
     key = app.config.get("SECRET_KEY")
     if isinstance(key, str):
         secret = key.encode("utf-8")
@@ -273,8 +248,11 @@ def install_local_mysql_auth(app):
 
     install_auth_repository(app, MySQLAuthRepository())
     install_session_auth(app, MySQLSessionStore(), load_mysql_trusted_user)
-    # Local single-process demo limiter only; replace with shared Redis/MySQL
-    # atomic rate limiting before production deployment.
-    limiter_key = hmac.new(secret, b"branchwise:local:login-rate-limit:v1", hashlib.sha256).digest()
-    install_login_rate_limiter(app, LocalOnlyRateLimitStore(), limiter_key)
+    limiter_key = hmac.new(secret, b"branchwise:login-rate-limit:v1", hashlib.sha256).digest()
+    install_login_rate_limiter(app, MySQLRateLimitStore(), limiter_key,
+        LoginRateLimitConfig(
+            identifier_limit=app.config["LOGIN_RATE_LIMIT_IDENTIFIER_LIMIT"],
+            client_limit=app.config["LOGIN_RATE_LIMIT_CLIENT_LIMIT"],
+            window_seconds=app.config["LOGIN_RATE_LIMIT_WINDOW_SECONDS"],
+        ))
     return app

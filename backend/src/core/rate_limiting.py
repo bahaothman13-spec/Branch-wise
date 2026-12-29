@@ -1,9 +1,7 @@
 """Reusable login rate-limit rules with an explicitly injected store.
 
-This module intentionally has no in-memory or production store and is not
-connected to the placeholder login route. Store implementations must provide
-an atomic, shared consume operation before these rules can protect production
-authentication.
+The application installs a shared atomic MySQL store from the repository
+layer. This module defines the validation rules and store interface.
 """
 
 from __future__ import annotations

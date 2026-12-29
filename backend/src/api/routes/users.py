@@ -23,6 +23,7 @@ from src.core.request_validation import (
     read_json_object,
     required_string_error,
     validate_allowed_fields,
+    field_length_errors,
 )
 from src.core.response_helpers import error_response, json_response
 from src.core.security import hash_password
@@ -130,6 +131,7 @@ def create_user():
 
     allowed = ("name", "email", "role", "branch_id", "initial_password")
     errors = validate_allowed_fields(data, allowed)
+    errors.update(field_length_errors(data, {"name": 160}))
     for field in ("name", "email", "role", "initial_password"):
         field_error = required_string_error(data, field)
         if field_error:

@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: branchwise-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements-production.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 90
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "False"
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "2"
+      - key: DB_MAX_OVERFLOW
+        value: "0"
+      - key: DB_SSL_CA
+        value: /etc/secrets/ca.pem
+      - key: UPLOAD_ROOT
+        value: /var/data/products
+    disk:
+      name: product-images
+      mountPath: /var/data
+      sizeGB: 1

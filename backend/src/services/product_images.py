@@ -5,12 +5,14 @@ from pathlib import Path
 import logging
 import re
 import uuid
+import os
 
 from PIL import Image, ImageOps
 from src.repositories.contracts import RepositoryPersistenceError
 
 MAX_BYTES = 5 * 1024 * 1024
-ROOT = Path(__file__).resolve().parents[2] / "uploads" / "products"
+ROOT = Path(os.environ.get("UPLOAD_ROOT") or
+            Path(__file__).resolve().parents[2] / "uploads" / "products")
 FORMATS = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}
 KEEP = object()
 

@@ -2,7 +2,7 @@
 
 Covers products, categories, variants and the business-wide code registry.
 Does not create tables, modify inventory or register any unauthenticated routes.
-Restricted to local branchwise_test for this integration build.
+Uses the configured MySQL database, including remote Aiven services.
 """
 from __future__ import annotations
 from contextlib import nullcontext
@@ -12,7 +12,6 @@ import uuid
 from decimal import Decimal
 
 from sqlalchemy import text
-from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from src.rules.category_rules import CategoryContext, CategoryData
@@ -151,6 +150,9 @@ def _variant_label(size, color, *, default=False):
 
 class MySQLCatalogRepository:
     """Owner-only writes, branch-scoped trusted reads, atomic SKU registry sync."""
+    is_persistent = True
+    is_shared = True
+
 
     def list_products(self, *, actor, search, category_id, is_active, limit, offset):
         bid = _principal(actor)
@@ -526,12 +528,10 @@ class MySQLCatalogRepository:
             _sql_failure(exc)
 
 
-def install_local_mysql_catalog(app):
-    """Explicit local-only opt-in, existing schema only, no automatic migrations."""
-    url = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
-    if (url.drivername != "mysql+mysqlconnector" or url.database != "branchwise"
-            or app.config.get("APP_ENV") != "development"):
-        raise ValueError("MySQL catalog adapter is restricted to branchwise development.")
+def install_mysql_catalog(app):
+    """Use the configured MySQL schema without automatic migrations."""
+    from src.config.mysql_backend import require_mysql_backend
+    require_mysql_backend(app)
     if app.extensions.get("branchwise.user_repository") is None:
         raise ValueError("Install authenticated MySQL repositories first.")
     repository = MySQLCatalogRepository()
