@@ -146,7 +146,7 @@ def test_full_mysql_app_registers_features_without_opening_database():
 
 
 def test_production_requires_verified_database_tls():
-    with pytest.raises(ValueError, match="DB_SSL_CA"):
+    with pytest.raises(ValueError, match="verified MySQL TLS"):
         create_app({
             "APP_ENV": "production", "DEBUG": False,
             "SQLALCHEMY_DATABASE_URI": "mysql+mysqlconnector://test:unused@127.0.0.1/branchwise",

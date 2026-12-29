@@ -106,11 +106,12 @@ def _validate_security_config(config):
         if database_url.drivername != "mysql+mysqlconnector":
             raise ValueError("Production requires MySQL persistence.")
         tls = config["SQLALCHEMY_ENGINE_OPTIONS"].get("connect_args", {})
-        ca_file = tls.get("ssl_ca")
         if (tls.get("ssl_verify_cert") is not True
-                or tls.get("ssl_verify_identity") is not True
-                or not ca_file or not Path(ca_file).is_file()):
-            raise ValueError("Production requires a valid DB_SSL_CA file and verified MySQL TLS.")
+                or tls.get("ssl_verify_identity") is not True):
+            raise ValueError("Production requires verified MySQL TLS.")
+        ca_file = tls.get("ssl_ca")
+        if ca_file and not Path(ca_file).is_file():
+            raise ValueError("DB_SSL_CA must point to an existing CA certificate file.")
 
         secret_key = config.get("SECRET_KEY")
         if isinstance(secret_key, str):

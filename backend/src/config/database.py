@@ -23,12 +23,20 @@ def get_engine_options(database_uri, environ=None):
     options = {"pool_pre_ping": True}
     if make_url(database_uri).drivername != "mysql+mysqlconnector":
         return options
-    connection_args = {"connection_timeout": 10, "charset": "utf8mb4", "time_zone": "+00:00"}
+    connection_args = {
+        "connection_timeout": 10,
+        "charset": "utf8mb4",
+        "time_zone": "+00:00",
+        # Match Filess's Connector/Python example: verify TLS using the
+        # platform trust store unless the provider supplies a dedicated CA.
+        "use_pure": True,
+        "ssl_verify_cert": True,
+        "ssl_verify_identity": True,
+        "ssl_disabled": False,
+    }
     ca_file = settings.get("DB_SSL_CA", "").strip()
     if ca_file:
-        connection_args.update(
-            ssl_ca=ca_file, ssl_verify_cert=True, ssl_verify_identity=True, ssl_disabled=False,
-        )
+        connection_args["ssl_ca"] = ca_file
     try:
         pool_size = int(settings.get("DB_POOL_SIZE", "5"))
         overflow = int(settings.get("DB_MAX_OVERFLOW", "5"))
