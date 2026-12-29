@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-RENDER-SERVICE.invalid/api/:path*"
+      "destination": "https://branchwise-api.onrender.com/api/:path*"
     }
   ],
   "headers": [
