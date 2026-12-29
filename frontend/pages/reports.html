@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="BranchWise Reports and Analytics" name="description"/>
+<title>BranchWise | التقارير والتحليلات</title>
+<!-- Bootstrap -->
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<!-- Project CSS -->
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/layout.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<!-- Reports CSS -->
+<link href="../assets/css/pages/reports.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | التقارير" data-en-title="BranchWise | Reports"><nav id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="reports-container container-fluid">
+<!-- Page Header -->
+<header class="reports-header">
+<div>
+<p class="text-muted small mb-2" data-ar="مساحة عمل BRANCHWISE" data-en="BRANCHWISE WORKSPACE">
+                مساحة عمل BRANCHWISE
+            </p>
+<h1 data-ar="التقارير والتحليلات" data-en="Reports &amp; Analytics">
+                التقارير والتحليلات
+            </h1>
+<p class="text-muted mb-0" data-ar="تابع أداء المبيعات والمخزون والفروع من مكان واحد." data-en="Monitor sales, inventory and branch performance in one place.">
+                تابع أداء المبيعات والمخزون والفروع من مكان واحد.
+            </p>
+</div>
+<div class="d-flex gap-2 flex-wrap">
+<select aria-label="Select user role" data-en-aria="Select user role" data-ar-aria="اختر دور المستخدم" class="form-select" disabled="" id="roleSelect">
+<option data-ar="المالك" data-en="Owner" value="Owner">Owner</option>
+<option data-ar="مدير الفرع" data-en="Branch Manager" value="Branch Manager">Branch Manager</option>
+<option data-ar="الموظف" data-en="Employee" value="Employee">Employee</option>
+</select>
+<button class="btn btn-outline-primary" id="languageButton" type="button">
+                English
+            </button>
+</div>
+</header>
+<section aria-labelledby="filtersHeading" class="report-section report-filters">
+<div class="filter-heading-row">
+<div>
+<h2 class="section-heading mb-1" data-ar="تصفية التقارير" data-en="Report filters" id="filtersHeading">تصفية التقارير</h2>
+<p class="section-description mb-0" data-ar="التقارير بحسب الفترة والفرع المحددين." data-en="Reports for the selected period and branch.">التقارير بحسب الفترة والفرع المحددين.</p>
+</div>
+<div class="d-flex gap-2 flex-wrap report-export-actions">
+<select aria-label="Export report type" data-en-aria="Export report type" data-ar-aria="نوع التقرير للتصدير" class="form-select" id="bw-export-kind"></select><button class="btn btn-outline-primary" data-ar="تصدير CSV" data-en="Export CSV" id="exportCsv" type="button">تصدير CSV</button>
+</div>
+</div>
+<div class="row g-3 mt-1">
+<div class="col-12 col-md-4">
+<label class="form-label" data-ar="الفترة" data-en="Period" for="periodFilter">الفترة</label>
+<select aria-label="Period filter" data-en-aria="Period filter" data-ar-aria="تصفية حسب الفترة" class="form-select" id="periodFilter"></select>
+</div>
+<div class="col-12 col-md-4" id="branchFilterGroup">
+<label class="form-label" data-ar="الفرع" data-en="Branch" for="branchFilter">الفرع</label>
+<select aria-label="Branch filter" data-en-aria="Branch filter" data-ar-aria="تصفية حسب الفرع" class="form-select" id="branchFilter"></select>
+</div>
+</div>
+<div class="report-message mt-3" hidden="" id="accessMessage" role="status"></div>
+<div class="report-empty-state mt-3" hidden="" id="emptyState" role="status"></div>
+</section>
+<!-- Local Notice -->
+
+<!-- Summary Cards -->
+<section aria-label="Report summary" data-en-aria="Report summary" data-ar-aria="ملخص التقرير">
+<div class="row g-3">
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="report-card">
+<div class="d-flex justify-content-between align-items-center">
+<div class="report-label" data-ar="إجمالي المبيعات" data-en="Total Sales">
+                            إجمالي المبيعات
+                        </div>
+<div class="report-icon">💰</div>
+</div>
+<div class="report-value" id="totalSalesValue">—</div>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="report-card">
+<div class="d-flex justify-content-between align-items-center">
+<div class="report-label" data-ar="عدد عمليات البيع" data-en="Total Transactions">
+                            عدد عمليات البيع
+                        </div>
+<div class="report-icon">🧾</div>
+</div>
+<div class="report-value" id="transactionCountValue">—</div>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="report-card">
+<div class="d-flex justify-content-between align-items-center">
+<div class="report-label" data-ar="عدد المتغيرات" data-en="Product variants">عدد المتغيرات</div>
+<div class="report-icon">📦</div>
+</div>
+<div class="report-value" id="productCountValue">—</div>
+<small class="text-muted" data-ar="في جميع الفروع" data-en="Across all branches">
+                        في جميع الفروع
+                    </small>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="report-card">
+<div class="d-flex justify-content-between align-items-center">
+<div class="report-label" data-ar="المنتجات منخفضة المخزون" data-en="Low Stock Products">
+                            المنتجات منخفضة المخزون
+                        </div>
+<div class="report-icon">⚠️</div>
+</div>
+<div class="report-value" id="lowStockCountValue">—</div>
+<small class="text-warning" data-ar="تحتاج إلى متابعة" data-en="Require attention">
+                        تحتاج إلى متابعة
+                    </small>
+</div>
+</div>
+</div>
+</section>
+<!-- Sales Report -->
+<section class="report-section">
+<h2 class="section-heading" data-ar="ملخص المبيعات" data-en="Sales Overview">
+            ملخص المبيعات
+        </h2>
+<p class="section-description" data-ar="مقارنة أداء المبيعات خلال الفترات المختلفة." data-en="Review sales performance across different periods.">
+            مقارنة أداء المبيعات خلال الفترات المختلفة.
+        </p>
+<div class="chart-card" id="salesChartCard">
+<svg aria-label="Sales by period" data-en-aria="Sales by period" data-ar-aria="المبيعات حسب الفترة" class="report-chart" id="salesChart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 300"></svg>
+</div>
+<div class="table-responsive">
+<table class="table align-middle">
+<thead>
+<tr>
+<th data-ar="الفترة" data-en="Period">الفترة</th>
+<th data-ar="المبيعات" data-en="Sales">المبيعات</th>
+<th data-ar="عدد العمليات" data-en="Transactions">عدد العمليات</th>
+<th data-ar="متوسط قيمة البيع" data-en="Average Sale">متوسط قيمة البيع</th>
+</tr>
+</thead>
+<tbody id="salesTableBody"></tbody>
+</table>
+</div>
+</section>
+<!-- Branch Comparison -->
+<section class="report-section" id="branchComparison">
+<h2 class="section-heading" data-ar="مقارنة أداء الفروع" data-en="Branch Performance Comparison">
+            مقارنة أداء الفروع
+        </h2>
+<p class="section-description" data-ar="مقارنة إجمالي المبيعات بين الفروع." data-en="Compare total sales between branches.">
+            مقارنة إجمالي المبيعات بين الفروع.
+        </p>
+<div class="chart-card">
+<svg aria-label="Branch sales comparison" data-en-aria="Branch sales comparison" data-ar-aria="مقارنة مبيعات الفروع" class="report-chart branch-chart" id="branchChart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 300"></svg>
+</div>
+</section>
+<!-- Inventory Report -->
+<section class="report-section">
+<h2 class="section-heading" data-ar="تقرير حالة المخزون" data-en="Inventory Status Report">
+            تقرير حالة المخزون
+        </h2>
+<p class="section-description" data-ar="حالة توفر المنتجات ومستويات المخزون الحالية." data-en="Product availability and current stock levels.">
+            حالة توفر المنتجات ومستويات المخزون الحالية.
+        </p>
+<div class="table-responsive">
+<table class="table align-middle">
+<thead>
+<tr>
+<th data-ar="المنتج" data-en="Product">المنتج</th>
+<th data-ar="رمز المنتج" data-en="SKU">رمز المنتج</th>
+<th data-ar="الكمية الحالية" data-en="Current Quantity">الكمية الحالية</th>
+<th data-ar="الحالة" data-en="Status">الحالة</th>
+<th data-ar="الفرع" data-en="Branch">الفرع / Branch</th><th data-ar="التصنيف" data-en="Category">التصنيف / Category</th></tr>
+</thead>
+<tbody id="inventoryTableBody"></tbody>
+</table>
+</div>
+</section>
+<!-- Report Footer -->
+<footer class="text-muted small text-center mt-4 mb-3">
+<span data-ar="BranchWise - نظام إدارة المخزون الذكي" data-en="BranchWise - Smart Inventory Management System">
+            BranchWise - نظام إدارة المخزون الذكي
+        </span>
+</footer>
+</main>
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Reports JavaScript -->
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/reports.js"></script></body>
+</html>

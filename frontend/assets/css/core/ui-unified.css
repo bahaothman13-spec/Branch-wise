@@ -1,0 +1,56 @@
+/* Shared typography and fixed-left navigation. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bw-bg:#f7f7f2;--bw-ink:#304746;--bw-primary:#397c78;--bw-dark:#304746;--bw-border:#d5e1de;--bw-radius:12px;--bw-font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--bw-rail-width:64px;--font-family-base:var(--bw-font);--bs-font-sans-serif:var(--bw-font)}
+
+html,body{font-family:var(--bw-font)!important;background:var(--bw-bg);color:var(--bw-ink)}body{line-height:1.6}
+/* Override typography from page-specific style blocks and Bootstrap in one place.
+   Keep icon-font glyphs and code/JSON output in their original families. */
+body :is(button,input,select,textarea,option,optgroup,h1,h2,h3,h4,h5,h6,p,a,label,th,td,li,small,strong,em,legend,caption,.btn,.form-control,.form-select,.modal,.dropdown-menu,.badge,.stat-title,.stat-value,.section-title){font-family:var(--bw-font)!important}
+:root{--bs-body-font-family:var(--bw-font);--bs-btn-font-family:var(--bw-font)}
+/* Only authenticated pages with a mounted navigation reserve rail space. */
+body.bw-sidebar-ready{padding-left:var(--bw-rail-width);box-sizing:border-box}
+#bw-native-nav{--bw-dark:#033e39;position:fixed;inset-block:0;left:0;right:auto;width:var(--bw-rail-width);display:block;background:var(--bw-dark);color:#fff;padding:0;margin:0;border:0;box-shadow:0 0 12px #173d4618;z-index:1025;font:600 14px/1.5 var(--bw-font);overflow:visible}
+#bw-native-nav:empty{display:none}
+#bw-native-nav .bw-nav-rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 4px}
+#bw-native-nav :is(a,button){font:inherit;color:#fff;text-decoration:none;background:transparent;border:1px solid #ffffff30;border-radius:8px;padding:8px 12px;cursor:pointer;white-space:normal;text-align:start}
+#bw-native-nav :is(a,button):hover{background:#476360;color:#fff}
+#bw-native-nav :is(a,button):focus-visible{outline:2px solid #b8d3ce;outline-offset:2px}
+#bw-native-nav #bw-sidebar-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:1;background:#ffffff12}
+#bw-native-nav .bw-hamburger{display:grid;gap:5px;width:22px;pointer-events:none}
+#bw-native-nav .bw-hamburger span{display:block;height:2px;background:#fff;border-radius:2px}
+#bw-native-nav .bw-rail-brand{display:grid;place-items:center;width:38px;height:38px;padding:5px;border:0;background:#ffffff12;direction:ltr}#bw-native-nav .bw-rail-brand img{display:block;width:100%;height:100%;object-fit:contain}
+#bw-native-nav .bw-nav-drawer{position:fixed;inset-block:0;left:0;right:auto;margin:0;box-sizing:border-box;width:min(300px,calc(100vw - 24px));max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;border:0;background:var(--bw-dark);color:#fff;box-shadow:0 8px 40px #0005;overflow:hidden;font:inherit;text-align:start}
+#bw-native-nav .bw-nav-drawer[open]{display:flex;flex-direction:column}
+#bw-native-nav .bw-nav-drawer::backdrop{background:rgba(16,35,34,.52)}
+#bw-native-nav .bw-nav-top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #ffffff24;flex-shrink:0}
+#bw-native-nav .bw-brand{font-size:1.25rem;font-weight:700;border:0;padding:0;background:none;color:white;direction:ltr}
+#bw-native-nav .bw-nav-close{font-size:.85rem;padding:6px 12px;flex:none}
+#bw-native-nav .bw-identity{color:#eaf1ef;font-size:.85rem;font-weight:400;padding:10px 16px;border-bottom:1px solid #ffffff24;overflow-wrap:anywhere;flex-shrink:0}
+#bw-native-nav .bw-nav-menu{display:flex;flex-direction:column;gap:3px;padding:10px;overflow:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0;scrollbar-width:thin;scrollbar-color:#6fa6a0 transparent}
+#bw-native-nav .bw-nav-menu a{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid transparent;flex:0 0 auto;font-weight:500}
+#bw-native-nav .bw-nav-menu a[aria-current=page]{background:#147664;border-color:#ffffff35;color:white;font-weight:700}
+#bw-native-nav .bw-nav-footer{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff24;flex-shrink:0;background:var(--bw-dark)}
+#bw-native-nav .bw-nav-footer button{flex:1;min-width:0;text-align:center;font-size:.85rem}
+@media(max-width:700px){:root{--bw-rail-width:50px}#bw-native-nav .bw-nav-rail{padding:10px 3px}#bw-native-nav #bw-sidebar-toggle{width:40px;height:40px}#bw-native-nav .bw-rail-brand{width:34px;height:34px}}
+body.bw-sidebar-pinned{--bw-rail-width:clamp(252px,22vw,300px)}
+.bw-sidebar-pinned #bw-native-nav .bw-nav-rail{display:none}
+.bw-sidebar-pinned #bw-native-nav .bw-nav-drawer{width:var(--bw-rail-width);box-shadow:none}
+@media print{#bw-native-nav{display:none!important}body.bw-sidebar-ready{padding-left:0}}
+body.bw-app>main,body.bw-app>.page-container,body.bw-app>.dashboard-container,body.bw-app>.shell>main{width:100%;max-width:1440px;margin-inline:auto;padding:clamp(16px,2.5vw,32px)}
+body.bw-app :is(h1,h2){color:var(--bw-ink)}body.bw-app :is(.card,.dashboard-card,.branches-panel){border-color:var(--bw-border);border-radius:var(--bw-radius)}
+body.bw-app .btn-primary{--bs-btn-bg:var(--bw-primary);--bs-btn-border-color:var(--bw-primary);--bs-btn-hover-bg:#2f6965;--bs-btn-hover-border-color:#2f6965}body.bw-app .btn-outline-primary{--bs-btn-color:var(--bw-primary);--bs-btn-border-color:var(--bw-primary);--bs-btn-hover-bg:var(--bw-primary);--bs-btn-hover-border-color:var(--bw-primary)}
+body.bw-live .shell{display:block;min-height:auto}body.bw-live #sections{display:none}body.bw-live :is(section>article,.actions-grid article,fieldset){border-color:var(--bw-border);border-radius:var(--bw-radius)}body.bw-live :is(.metric,th){background:#eaf1ef}body.bw-live button:not(#bw-native-nav button){background:var(--bw-primary);border-color:var(--bw-primary)}body.bw-live button.secondary:not(#bw-native-nav button){background:white;color:var(--bw-primary)}body.bw-live :is(td,th){text-align:start;border-color:var(--bw-border)}body.bw-live :is(input,select,textarea){border-color:#afc4c0;font-family:var(--bw-font)}body.bw-live a:not(#bw-native-nav a){color:var(--bw-primary)}
+
+/* BranchWise shared navigation */
+#bw-native-nav,#bw-native-nav *{box-sizing:border-box}
+#bw-native-nav .bw-brand{display:flex;align-items:center;gap:12px}
+#bw-native-nav svg.icon{width:21px;height:21px;flex:none}
+#bw-native-nav .bw-brand-logo{display:block;width:34px;height:34px;flex:none;object-fit:contain}
+#bw-native-nav .bw-nav-menu a span{flex:1}
+#bw-native-nav .bw-nav-menu a:hover{background:#145d55}
+#bw-native-nav .bw-nav-menu a:focus-visible{outline-color:#a2f3d1}
+@media(prefers-reduced-motion:no-preference){
+ #bw-native-nav .bw-nav-menu a{transition:background-color .18s}
+ #bw-native-nav .bw-nav-drawer[open]{animation:bw-drawer-enter .22s ease-out}
+}
+@keyframes bw-drawer-enter{from{transform:translateX(-100%)}}

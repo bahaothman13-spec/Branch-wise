@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="BranchWise supplier management" name="description"/>
+<title>BranchWise | Suppliers</title>
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<link href="../assets/css/pages/suppliers.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | الموردون" data-en-title="BranchWise | Suppliers"><nav aria-label="BranchWise" id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="suppliers-page container-fluid">
+<header class="suppliers-heading">
+<div>
+<p class="eyebrow" data-ar="مساحة عمل BRANCHWISE" data-en="BRANCHWISE WORKSPACE">BRANCHWISE WORKSPACE</p>
+<h1 data-ar="إدارة الموردين" data-en="Supplier management">Supplier management</h1>
+<p class="heading-copy" data-ar="إدارة بيانات الموردين وسجلات مشترياتهم في مكان واحد." data-en="Manage supplier contacts and purchase records in one place.">Manage supplier contacts and purchase records in one place.</p>
+</div>
+<div class="heading-actions">
+<button aria-label="Switch language to Arabic" class="btn btn-outline-primary" id="language-button" type="button">عربي</button>
+<button class="btn btn-primary" data-ar="إضافة مورد" data-en="Add supplier" id="add-supplier-button" type="button">Add supplier</button>
+</div>
+</header>
+
+<div aria-live="polite" class="status-message status-success d-none" id="supplier-success" role="status"></div>
+<section aria-labelledby="suppliers-title" class="suppliers-panel">
+<div class="panel-heading">
+<div>
+<h2 data-ar="الموردون" data-en="Suppliers" id="suppliers-title">Suppliers</h2>
+<p class="text-muted small mb-0"><span aria-live="polite" id="result-count">0</span> <span data-ar="موردين" data-en="suppliers">suppliers</span></p>
+</div>
+</div>
+<div class="supplier-search">
+<label class="form-label" data-ar="ابحث عن مورد" data-en="Search suppliers" for="supplier-search">Search suppliers</label>
+<input autocomplete="off" class="form-control" data-ar-placeholder="الاسم أو الشخص المسؤول أو الهاتف" data-en-placeholder="Name, contact person, or phone" id="supplier-search" placeholder="Name, contact person, or phone" type="search"/>
+</div>
+<div class="table-responsive">
+<table class="table data-table suppliers-table align-middle mb-0">
+<thead><tr>
+<th data-ar="المورد" data-en="Supplier" scope="col">Supplier</th>
+<th data-ar="الشخص المسؤول" data-en="Contact person" scope="col">Contact person</th>
+<th data-ar="الهاتف" data-en="Phone" scope="col">Phone</th>
+<th data-ar="البريد الإلكتروني" data-en="Email" scope="col">Email</th>
+<th data-ar="الإجراءات" data-en="Actions" scope="col">Actions</th>
+</tr></thead>
+<tbody id="suppliers-body"></tbody>
+</table>
+</div>
+<div class="empty-state" hidden="" id="empty-state" role="status">
+<div aria-hidden="true" class="empty-state-mark">⌕</div>
+<h3 data-ar="لا يوجد موردون مطابقون" data-en="No matching suppliers" id="empty-title">No matching suppliers</h3>
+<p data-ar="جرّب اسماً أو شخصاً مسؤولاً أو رقم هاتف آخر." data-en="Try another name, contact person, or phone number." id="empty-copy">Try another name, contact person, or phone number.</p>
+</div>
+</section>
+</main>
+<div aria-hidden="true" aria-labelledby="supplier-form-title" class="modal fade" id="supplier-form-modal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content">
+<div class="modal-header">
+<h2 class="modal-title fs-5" data-ar="إضافة مورد" data-en="Add supplier" id="supplier-form-title">Add supplier</h2>
+<button aria-label="Close" class="btn-close" data-ar-aria="إغلاق" data-bs-dismiss="modal" data-en-aria="Close" type="button"></button>
+</div>
+<div class="modal-body">
+<div class="alert alert-danger" hidden="" id="form-error" role="alert"></div>
+<form id="supplier-form" novalidate="">
+<div class="mb-3">
+<label class="form-label" for="supplier-name"><span data-ar="الاسم" data-en="Name">Name</span> <span aria-hidden="true" class="required-mark">*</span></label>
+<input aria-describedby="name-feedback" autocomplete="organization" class="form-control" id="supplier-name" maxlength="100" name="name" required="" type="text"/>
+<div class="invalid-feedback" data-ar="أدخل اسم المورد." data-en="Enter a supplier name." id="name-feedback">Enter a supplier name.</div>
+</div>
+<div class="mb-3">
+<label class="form-label" data-ar="الشخص المسؤول (اختياري)" data-en="Contact person (optional)" for="supplier-contact">Contact person (optional)</label>
+<input autocomplete="name" class="form-control" id="supplier-contact" maxlength="100" name="contact" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" data-ar="الهاتف (اختياري)" data-en="Phone (optional)" for="supplier-phone">Phone (optional)</label>
+<input aria-describedby="phone-feedback" autocomplete="tel" class="form-control" id="supplier-phone" maxlength="30" name="phone" type="tel"/>
+<div class="invalid-feedback" data-ar="أدخل رقم هاتف صحيحاً (7 أرقام على الأقل؛ يُسمح بـ + والمسافات والأقواس والواصلات).‏" data-en="Enter a valid phone number (at least 7 digits; +, spaces, parentheses, and hyphens are allowed)." id="phone-feedback">Enter a valid phone number (at least 7 digits; +, spaces, parentheses, and hyphens are allowed).</div>
+</div>
+<div class="mb-3">
+<label class="form-label" data-ar="البريد الإلكتروني (اختياري)" data-en="Email (optional)" for="supplier-email">Email (optional)</label>
+<input aria-describedby="email-feedback" autocomplete="email" class="form-control" id="supplier-email" maxlength="254" name="email" type="email"/>
+<div class="invalid-feedback" data-ar="أدخل بريداً إلكترونياً صحيحاً." data-en="Enter a valid email address." id="email-feedback">Enter a valid email address.</div>
+</div>
+<div class="mb-3">
+<label class="form-label" data-ar="العنوان (اختياري)" data-en="Address (optional)" for="supplier-address">Address (optional)</label>
+<textarea class="form-control" id="supplier-address" maxlength="300" name="address" rows="2"></textarea>
+</div>
+<div>
+<label class="form-label" data-ar="ملاحظات (اختياري)" data-en="Notes (optional)" for="supplier-notes">Notes (optional)</label>
+<textarea class="form-control" id="supplier-notes" maxlength="1000" name="notes" rows="3"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline-secondary" data-ar="إلغاء" data-bs-dismiss="modal" data-en="Cancel" type="button">Cancel</button>
+<button class="btn btn-primary" data-ar="حفظ المورد" data-en="Save supplier" form="supplier-form" id="save-supplier-button" type="submit">Save supplier</button>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="supplier-details-title" class="modal fade" id="supplier-details-modal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<div><p class="eyebrow mb-1" data-ar="تفاصيل المورد" data-en="SUPPLIER DETAILS">SUPPLIER DETAILS</p><h2 class="modal-title fs-5" data-ar="تفاصيل المورد" data-en="Supplier details" id="supplier-details-title">Supplier details</h2></div>
+<button aria-label="Close" class="btn-close" data-ar-aria="إغلاق" data-bs-dismiss="modal" data-en-aria="Close" type="button"></button>
+</div>
+<div class="modal-body" id="supplier-details-body"></div>
+<div class="modal-footer"><button class="btn btn-secondary" data-ar="إغلاق" data-bs-dismiss="modal" data-en="Close" type="button">Close</button></div>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/suppliers.js"></script></body>
+</html>

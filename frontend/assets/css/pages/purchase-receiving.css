@@ -1,0 +1,35 @@
+.receiving-page { max-width: 1320px; margin-inline: auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+.page-heading, .heading-actions, .panel-heading, .receipt-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.page-heading { margin-block-end: 1.25rem; }
+.page-heading h1 { margin: .15rem 0 .35rem; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; }
+.eyebrow { margin-block-end: .35rem; color: var(--color-primary); font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.heading-copy, .panel-heading p, .backend-note { color: #71817e; }
+.heading-actions { flex-wrap: wrap; }
+.local-notice { margin-block-end: 1.25rem; }
+.receiving-panel { overflow: hidden; }
+.panel-heading { align-items: flex-start; padding: 1rem 1.25rem; }
+.panel-heading h2 { margin: 0 0 .2rem; font-size: 1.12rem; font-weight: 700; }
+.card-body { padding: 1.25rem; }
+.order-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-block: 1rem; }
+.summary-item { padding: .8rem; border-radius: .55rem; background: #f4f8f6; min-width: 0; }
+.summary-label { display: block; margin-block-end: .15rem; color: #71817e; font-size: .78rem; }
+.summary-value { font-weight: 700; overflow-wrap: anywhere; }
+.receiving-table { min-width: 740px; }
+.receiving-table thead th { color: #607370; font-size: .82rem; white-space: nowrap; }
+.line-product { font-weight: 650; }
+.line-product small { display: block; color: #71817e; font-weight: 400; }
+.receive-input { max-width: 130px; min-width: 100px; }
+.receipt-actions { align-items: end; margin-block-start: 1rem; }
+.user-field { width: min(100%, 340px); }
+.backend-note { margin-block-start: .8rem; font-size: .9rem; }
+#form-message { margin-block: 1rem; }
+@media (max-width: 767.98px) {
+  .receiving-page { padding-block-start: 1.25rem; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .order-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .panel-heading, .card-body { padding-inline: 1rem; }
+  .receipt-actions { align-items: stretch; flex-direction: column; }
+  .receipt-actions .btn { width: 100%; }
+}

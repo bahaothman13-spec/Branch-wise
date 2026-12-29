@@ -1,0 +1,82 @@
+.purchase-page {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.purchase-heading,
+.panel-heading,
+.lines-heading,
+.form-actions,
+.order-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.purchase-heading { margin-block-end: 1.25rem; }
+.purchase-heading h1 { margin-block: 0.15rem 0.35rem; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; }
+.eyebrow { margin-block-end: 0.35rem; color: var(--color-primary); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; }
+.heading-copy, .panel-heading p { color: #71817e; }
+.language-button { flex: 0 0 auto; }
+
+.local-notice { margin-block-end: 1.25rem; }
+.purchase-panel { overflow: hidden; margin-block-end: 1.5rem; }
+.panel-heading { align-items: flex-start; padding: 1rem 1.25rem; }
+.panel-heading h2 { margin: 0 0 0.2rem; font-size: 1.12rem; font-weight: 700; }
+.card-body { padding: 1.25rem; }
+.order-fields { margin-block-end: 1.5rem; }
+
+.lines-heading { margin-block-end: 0.75rem; }
+.lines-heading h3 { margin: 0 0 0.15rem; font-size: 1rem; font-weight: 700; }
+.lines-heading p { font-size: 0.88rem; }
+.order-lines { display: grid; gap: 0.75rem; }
+.order-line { display: grid; grid-template-columns: minmax(13rem, 2fr) minmax(9rem, 1.2fr) minmax(7rem, 0.8fr) minmax(8rem, 0.9fr) auto; align-items: end; gap: 0.75rem; padding: 1rem; border: 1px solid var(--color-border); border-radius: 0.65rem; background: #fbfdfc; }
+.line-field { min-width: 0; }
+.line-field label { display: block; margin-block-end: 0.35rem; font-size: 0.82rem; font-weight: 600; }
+.line-total { min-height: 2.7rem; display: flex; align-items: center; font-weight: 700; white-space: nowrap; }
+.remove-line { min-height: 2.6rem; }
+.order-total { justify-content: flex-end; margin-block-start: 1rem; padding-block: 1rem; border-block-start: 1px solid var(--color-border); font-size: 1.05rem; }
+.order-total strong { color: var(--color-primary); font-size: 1.3rem; white-space: nowrap; }
+.form-actions { justify-content: flex-start; }
+
+.history-panel .card-body { padding-block-start: 1rem; }
+.history-heading { align-items: center; }
+.record-count { padding: 0.3rem 0.65rem; border-radius: 2rem; background: #eaf3f1; color: var(--color-primary); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.history-filters { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(10rem, 0.35fr); gap: 1rem; margin-block-end: 1rem; }
+.purchase-table { min-width: 760px; }
+.purchase-table thead th { color: #607370; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.reference-cell { font-weight: 700; white-space: nowrap; }
+.status-badge { display: inline-block; padding: 0.3rem 0.6rem; border-radius: 2rem; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.status-pending { color: #795515; background: #fff2d1; }
+.status-partial { color: #315f8e; background: #e6f1fb; }
+.status-received { color: #286747; background: #e3f2e9; }
+.empty-orders { margin: 1rem 0 0; padding: 1rem; border-radius: 0.5rem; background: #f3f7f5; color: #607370; text-align: center; }
+.detail-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-block-end: 1.25rem; }
+.detail-summary div { padding: 0.75rem; border-radius: 0.55rem; background: #f4f8f6; }
+.detail-label { display: block; margin-block-end: 0.15rem; color: #71817e; font-size: 0.78rem; }
+.detail-value { font-weight: 700; overflow-wrap: anywhere; }
+.details-table { min-width: 540px; }
+.detail-note { margin-block-start: 1rem; color: #71817e; font-size: 0.85rem; }
+
+@media (max-width: 850px) {
+  .order-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .line-product { grid-column: 1 / -1; }
+  .line-total { min-height: 2.5rem; }
+}
+
+@media (max-width: 575.98px) {
+  .purchase-page { padding-block-start: 1.25rem; }
+  .purchase-heading { align-items: flex-start; }
+  .purchase-heading h1 { font-size: 1.65rem; }
+  .purchase-heading .language-button { padding-inline: 0.65rem; }
+  .panel-heading, .card-body { padding-inline: 1rem; }
+  .lines-heading { align-items: flex-start; }
+  .order-line { grid-template-columns: minmax(0, 1fr); }
+  .line-product { grid-column: auto; }
+  .remove-line { justify-self: start; }
+  .history-filters { grid-template-columns: 1fr; gap: 0.6rem; }
+  .detail-summary { grid-template-columns: 1fr; }
+}

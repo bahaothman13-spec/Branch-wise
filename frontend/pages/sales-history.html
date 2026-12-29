@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="BranchWise sales history and details" name="description"/>
+<title>BranchWise | سجل المبيعات</title>
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/layout.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<link href="../assets/css/pages/sales-history.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | سجل المبيعات" data-en-title="BranchWise | Sales history"><nav id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="history-page container-fluid">
+<header class="history-heading">
+<div>
+<p class="eyebrow" data-ar="مساحة عمل BRANCHWISE" data-en="BRANCHWISE WORKSPACE">مساحة عمل BRANCHWISE</p>
+<h1 data-ar="سجل المبيعات" data-en="Sales history">سجل المبيعات</h1>
+<p class="heading-copy" data-ar="راجع سجل المبيعات وافتح أي عملية لعرض الأصناف والإجماليات." data-en="Review sales records and open a transaction to view its items and totals.">راجع سجل المبيعات وافتح أي عملية لعرض الأصناف والإجماليات.</p>
+</div>
+<button aria-label="Switch language to English" class="btn btn-outline-primary" id="language-button" type="button">English</button>
+</header>
+
+<section aria-labelledby="sales-heading" class="history-panel">
+<div class="panel-heading">
+<div>
+<h2 data-ar="عمليات البيع" data-en="Sales records" id="sales-heading">عمليات البيع</h2>
+<p class="text-muted small mb-0"><span aria-live="polite" id="result-count">0</span> <span data-ar="عملية" data-en="records">عملية</span></p>
+</div>
+<button class="btn btn-outline-secondary btn-sm" data-ar="مسح عوامل التصفية" data-en="Clear filters" id="clear-filters" type="button">مسح عوامل التصفية</button>
+</div>
+<div class="filters-row">
+<div class="filter-search">
+<label class="form-label" data-ar="مرجع البيع أو الموظف" data-en="Reference or employee" for="sales-search">مرجع البيع أو الموظف</label>
+<input autocomplete="off" class="form-control" data-ar-placeholder="ابحث بالمرجع أو اسم الموظف" data-en-placeholder="Search reference or employee" id="sales-search" placeholder="ابحث بالمرجع أو اسم الموظف" type="search"/>
+</div>
+<div>
+<label class="form-label" data-ar="من تاريخ" data-en="From date" for="date-from">من تاريخ</label>
+<input class="form-control" id="date-from" type="date"/>
+</div>
+<div>
+<label class="form-label" data-ar="إلى تاريخ" data-en="To date" for="date-to">إلى تاريخ</label>
+<input class="form-control" id="date-to" type="date"/>
+</div>
+<div>
+<label class="form-label" data-ar="حالة البيع" data-en="Sale status" for="status-filter">حالة البيع</label>
+<select class="form-select" id="status-filter">
+<option data-ar="كل الحالات" data-en="All statuses" value="all">كل الحالات</option>
+<option data-ar="مكتملة" data-en="Completed" value="completed">مكتملة</option>
+<option data-ar="ملغاة" data-en="Cancelled" value="cancelled">ملغاة</option>
+</select>
+</div>
+</div>
+<div class="table-responsive">
+<table class="table data-table sales-table align-middle mb-0">
+<thead><tr>
+<th data-ar="مرجع البيع" data-en="Sale reference" scope="col">مرجع البيع</th>
+<th data-ar="التاريخ" data-en="Date" scope="col">التاريخ</th>
+<th data-ar="الفرع" data-en="Branch" scope="col">الفرع</th>
+<th data-ar="الموظف" data-en="Employee" scope="col">الموظف</th>
+<th data-ar="الإجمالي" data-en="Total" scope="col">الإجمالي</th>
+<th data-ar="الحالة" data-en="Status" scope="col">الحالة</th>
+<th data-ar="التفاصيل" data-en="Details" scope="col">التفاصيل</th>
+</tr></thead>
+<tbody id="sales-body"></tbody>
+</table>
+</div>
+<div class="empty-state d-none" id="empty-state">
+<div aria-hidden="true" class="empty-state-mark">⌕</div>
+<h3 data-ar="لا توجد عمليات بيع مطابقة" data-en="No matching sales">لا توجد عمليات بيع مطابقة</h3>
+<p data-ar="جرّب تغيير البحث أو عوامل التصفية." data-en="Try changing the search or filters.">جرّب تغيير البحث أو عوامل التصفية.</p>
+</div>
+</section>
+</main>
+<div aria-hidden="true" aria-labelledby="sale-details-title" class="modal fade" id="sale-details-modal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+<div class="modal-content">
+<div class="modal-header">
+<div><p class="eyebrow mb-1" data-ar="سجل البيع" data-en="SALE RECORD">سجل البيع</p><h2 class="modal-title fs-5" data-ar="تفاصيل البيع" data-en="Sale details" id="sale-details-title">تفاصيل البيع</h2></div>
+<button aria-label="Close" class="btn-close" data-ar-aria="إغلاق" data-bs-dismiss="modal" data-en-aria="Close" type="button"></button>
+</div>
+<div class="modal-body" id="sale-details-body"></div>
+<div class="modal-footer"><button class="btn btn-secondary" data-ar="إغلاق" data-bs-dismiss="modal" data-en="Close" type="button">إغلاق</button></div>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/sales-history.js"></script></body>
+</html>

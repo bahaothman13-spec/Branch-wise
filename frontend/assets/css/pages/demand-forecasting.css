@@ -1,0 +1,157 @@
+
+/* =====================================
+   BranchWise - Demand Forecasting
+   ===================================== */
+
+.forecast-page {
+    min-height: 100vh;
+    background-color: var(--background, #F7F7F2);
+    color: var(--text-dark, #304746);
+}
+
+.forecast-page header h1 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.forecast-page .card {
+    border: 1px solid #e5eae7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.forecast-page .card-header {
+    border-bottom: 1px solid #e9eeeb;
+}
+
+.forecast-page .card-header h2 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.forecast-page .form-label {
+    color: var(--text-dark, #304746);
+    font-weight: 600;
+}
+
+.forecast-page .form-control,
+.forecast-page .form-select {
+    min-height: 43px;
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+}
+
+.forecast-page .form-control:focus,
+.forecast-page .form-select:focus {
+    border-color: var(--primary, #397C78);
+    box-shadow: 0 0 0 0.2rem rgba(57, 124, 120, 0.15);
+}
+
+.forecast-page .btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 9px 18px;
+}
+
+.forecast-page .btn-primary {
+    background-color: var(--primary, #397C78);
+    border-color: var(--primary, #397C78);
+}
+
+.forecast-page .btn-primary:hover {
+    background-color: #2e6965;
+    border-color: #2e6965;
+}
+
+.forecast-stat-card {
+    border-top: 3px solid var(--primary, #397C78) !important;
+}
+
+.forecast-stat-card .card-body {
+    padding: 22px;
+}
+
+.forecast-stat-card h3 {
+    color: var(--primary, #397C78);
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.forecast-result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.forecast-result-heading h3 {
+    color: var(--text-dark, #304746);
+    font-weight: 700;
+}
+
+.estimate-badge {
+    display: inline-block;
+    background-color: #e5f2ef;
+    color: #286a62;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+.forecast-page .table thead th {
+    background-color: #f0f5f2;
+    color: var(--text-dark, #304746);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.forecast-page .table tbody td {
+    color: #52635f;
+    font-size: 14px;
+}
+
+#forecastMessage .alert {
+    border-radius: 9px;
+}
+
+@media (max-width: 768px) {
+    .forecast-page {
+        padding: 16px !important;
+    }
+
+    .forecast-page header h1 {
+        font-size: 23px;
+    }
+
+    .forecast-stat-card h3 {
+        font-size: 24px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .forecast-page header button {
+        width: 100%;
+    }
+
+    .forecast-result-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .forecast-page .btn {
+        width: 100%;
+    }
+}

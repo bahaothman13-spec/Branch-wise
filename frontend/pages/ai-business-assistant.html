@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BranchWise | مساعد الأعمال الذكي</title>
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/layout.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<link href="../assets/css/pages/ai-business-assistant.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | مساعد الأعمال" data-en-title="BranchWise | AI assistant"><nav aria-label="BranchWise" id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="assistant-page container-fluid p-4">
+<header class="assistant-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+<div>
+<p class="eyebrow mb-1" data-ar="مساحة عمل BranchWise" data-en="BRANCHWISE WORKSPACE">BRANCHWISE WORKSPACE</p>
+<h1 data-ar="مساعد الأعمال الذكي" data-en="AI Business Assistant">
+                مساعد الأعمال الذكي
+            </h1>
+<p class="text-muted mb-0" data-ar="اسأل عن المبيعات والمخزون والفروع واحصل على إجابات تساعدك في اتخاذ القرارات." data-en="Ask about sales, inventory, and branches to support your business decisions.">
+                اسأل عن المبيعات والمخزون والفروع واحصل على إجابات تساعدك في اتخاذ القرارات.
+            </p>
+</div>
+<button class="btn btn-outline-primary" id="languageButton" type="button">
+            English
+        </button>
+</header>
+
+<div class="row g-4">
+<!-- Assistant conversation -->
+<div class="col-12 col-lg-8">
+<section class="card assistant-chat-card">
+<div class="card-header bg-white p-3">
+<div class="d-flex align-items-center gap-3">
+<div class="assistant-icon">AI</div>
+<div>
+<h2 class="h5 mb-1" data-ar="مساعد BranchWise" data-en="BranchWise Assistant">
+                                مساعد BranchWise
+                            </h2>
+<span class="text-muted small" data-ar="اسأل سؤالاً تجارياً" data-en="Ask a business question">
+                                اسأل سؤالاً تجارياً
+                            </span>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="chat-messages" id="chatMessages"></div>
+<div class="suggested-questions p-3">
+<p class="small fw-bold mb-2" data-ar="أسئلة مقترحة:" data-en="Suggested questions:">
+                        أسئلة مقترحة:
+                    </p>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-outline-secondary btn-sm suggested-question" data-ar="ما هي المنتجات منخفضة المخزون؟" data-en="Which products are low in stock?" data-question-ar="ما هي المنتجات منخفضة المخزون؟" data-question-en="Which products have low stock?" type="button">
+                            ما هي المنتجات منخفضة المخزون؟
+                        </button>
+<button class="btn btn-outline-secondary btn-sm suggested-question" data-ar="ما هو إجمالي المبيعات؟" data-en="What are total sales?" data-question-ar="ما هو إجمالي المبيعات؟" data-question-en="What are the total sales?" type="button">
+                            ما هو إجمالي المبيعات؟
+                        </button>
+<button class="btn btn-outline-secondary btn-sm suggested-question" data-ar="ما أكثر المنتجات مبيعاً؟" data-en="Which products sell the most?" data-question-ar="ما أكثر المنتجات مبيعاً؟" data-question-en="What are the best-selling products?" type="button">
+                            ما أكثر المنتجات مبيعاً؟
+                        </button>
+</div>
+</div>
+<form class="chat-input-area p-3" id="questionForm">
+<label class="form-label fw-semibold" data-ar="اكتب سؤالك" data-en="Write your question" for="questionInput">
+                        اكتب سؤالك
+                    </label>
+<div class="input-group">
+<input autocomplete="off" class="form-control" data-ar-placeholder="مثلاً: ما المنتجات التي تحتاج إلى إعادة تزويد؟" data-en-placeholder="Example: Which products need replenishment?" id="questionInput" maxlength="1000" placeholder="مثلاً: ما المنتجات التي تحتاج إلى إعادة تزويد؟" type="text"/>
+<button class="btn btn-primary" id="sendButton" type="submit">
+<span data-ar="إرسال" data-en="Send">إرسال</span>
+</button>
+</div>
+<small class="text-muted d-block mt-2" data-ar="لا تدخل كلمات المرور أو البيانات الشخصية الحساسة." data-en="Do not enter passwords or sensitive personal information.">
+                        لا تدخل كلمات المرور أو البيانات الشخصية الحساسة.
+                    </small>
+</form>
+</section>
+</div>
+<!-- Context and permissions -->
+<div class="col-12 col-lg-4">
+<section class="card mb-4">
+<div class="card-body">
+<h2 class="h5 section-title mb-3" data-ar="نطاق البيانات" data-en="Data Scope">
+                        نطاق البيانات
+                    </h2>
+<label class="form-label" data-ar="الدور الحالي" data-en="Current role" for="assistantRole">
+                        الدور الحالي
+                    </label>
+<select class="form-select mb-3" disabled="" id="assistantRole"></select>
+<label class="form-label" data-ar="الفرع" data-en="Branch" for="assistantBranch">
+                        الفرع
+                    </label>
+<select class="form-select" disabled="" id="assistantBranch"></select>
+<p class="scope-note mt-3 mb-0 small" id="scopeDescription">—</p>
+</div>
+</section>
+<section class="card">
+<div class="card-body">
+<h2 class="h5 section-title mb-3" data-ar="مواضيع يمكنك السؤال عنها" data-en="Topics you can ask about">
+                        مواضيع يمكنك السؤال عنها
+                    </h2>
+<ul class="topic-list mb-0">
+<li data-ar="المبيعات والإيرادات" data-en="Sales and revenue">
+                            المبيعات والإيرادات
+                        </li>
+<li data-ar="مستويات المخزون" data-en="Inventory levels">
+                            مستويات المخزون
+                        </li>
+<li data-ar="المنتجات الأكثر مبيعاً" data-en="Best-selling products">
+                            المنتجات الأكثر مبيعاً
+                        </li>
+<li data-ar="الطلب المتوقع" data-en="Expected demand">
+                            الطلب المتوقع
+                        </li>
+<li data-ar="مقارنة أداء الفروع" data-en="Branch performance comparison">
+                            مقارنة أداء الفروع
+                        </li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<div aria-live="polite" class="mt-3" id="assistantNotice"></div>
+</main>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/ai-business-assistant.js"></script></body>
+</html>

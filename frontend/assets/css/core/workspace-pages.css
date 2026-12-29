@@ -1,0 +1,41 @@
+/* BranchWise module workspaces: presentation layer only; backend API contracts unchanged. */
+body.bw-workspace-detail{background:#f5f8f7}
+.bw-workspace-detail main{max-width:1500px!important;padding:clamp(18px,3vw,38px)!important}
+.bw-workspace-intro{background:linear-gradient(115deg,#244c4b,#397c78);color:white;padding:26px 30px;border-radius:18px;margin-bottom:24px;box-shadow:0 10px 32px #244c4b22}
+.bw-workspace-intro h1{color:white!important;font-size:clamp(1.5rem,2.4vw,2.1rem);margin:7px 0 8px}
+.bw-eyebrow{display:block;color:#bde5de;font-size:.72rem;letter-spacing:.15em;font-weight:800}
+.bw-workspace-intro .note{color:#e6f4f1;font-size:.95rem;margin:0;max-width:760px}
+#notice:not(:empty){border:1px solid #afc9c5;background:#eaf5f2;color:#21534d;margin:12px 0 20px}
+#notice[data-error=true]{background:#fff1f1;color:#9b2323;border-color:#f5b8b8}
+.bw-workspace-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);align-items:start;gap:22px}
+.bw-workspace-grid>section{min-width:0}
+.bw-workspace-grid section>article{border:1px solid #d9e6e2;border-radius:16px;box-shadow:0 5px 18px #163b3310;padding:20px;margin:0 0 18px}
+.bw-workspace-grid h2{font-size:1.08rem;letter-spacing:-.015em;margin-bottom:16px}
+.bw-workspace-grid .actions-grid{grid-template-columns:1fr;gap:10px}
+.bw-workspace-grid .bw-action-card{padding:0;border:1px solid #d5e5df;box-shadow:none;border-radius:12px;overflow:hidden}
+.bw-action-details summary{display:list-item;cursor:pointer;padding:14px 16px;background:#f7fbfa;font-size:.95rem;font-weight:650;color:#2c5551;list-style-position:inside}
+.bw-action-details[open] summary{border-bottom:1px solid #d9e6e2;background:#eef6f3}
+.bw-action-details form{padding:12px 16px 16px}
+.bw-action-details form label{font-size:.83rem;font-weight:600;color:#445956}
+.bw-action-details form :is(input,select,textarea){min-height:39px;padding:9px;border-radius:8px}
+.bw-action-details form button{min-height:39px;margin-top:8px;border-radius:9px}
+.bw-action-details>div:not(form){padding:0 16px 12px}
+.bw-action-card fieldset{margin:12px 0;padding:10px;background:#fbfcfc}
+.bw-table-scroll{max-height:540px;border:1px solid #e4edeb;border-radius:10px}
+.bw-data-table{min-width:530px;border-collapse:separate;border-spacing:0}
+.bw-data-table th{position:sticky;top:0;background:#e9f3f0;color:#315850;z-index:1;font-size:.8rem}
+.bw-data-table tbody tr:nth-child(even){background:#f8fbfa}
+.bw-data-table tbody tr:hover{background:#eef7f5}
+.bw-data-table td{font-size:.84rem;color:#3d5350}
+.bw-metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.bw-metrics .metric{background:#f1f7f5;border:1px solid #e1eae7;padding:14px;overflow-wrap:anywhere}
+.bw-metrics .metric span:first-child{display:block;color:#647873;font-size:.8rem}
+.bw-metrics .metric span:last-child{display:block;color:#244f49;font-size:1.08rem;font-weight:700}
+.bw-status{display:inline-block!important;width:auto!important;background:#eaf2f0;color:#295650;padding:4px 9px;border-radius:99px;font-size:.78rem!important;font-weight:750!important}
+.bw-status[data-status="REJECTED"],.bw-status[data-status="CANCELLED"],.bw-status[data-status="DAMAGED"]{background:#fce8e7;color:#a13d33}
+.bw-status[data-status="PENDING"],.bw-status[data-status="IN_TRANSIT"],.bw-status[data-status="DEFERRED"]{background:#fff1d5;color:#805d12}
+.bw-status[data-status="APPROVED"],.bw-status[data-status="COMPLETED"],.bw-status[data-status="ACCEPTED"],.bw-status[data-status="RESALABLE"]{background:#e1f5e8;color:#24603d}
+.bw-empty{padding:28px;text-align:center;border:1px dashed #cbdcd5;border-radius:12px;color:#68817b;background:#fafcfb}
+.bw-simple-list{padding-inline-start:24px}
+@media(max-width:1100px){.bw-workspace-grid{grid-template-columns:1fr}.bw-workspace-intro{padding:22px}.bw-workspace-grid .actions-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}}
+@media(max-width:600px){.bw-workspace-detail main{padding:12px!important}.bw-workspace-grid .actions-grid{grid-template-columns:1fr}.bw-workspace-grid section>article{padding:14px}.bw-workspace-intro{border-radius:12px;padding:20px}}

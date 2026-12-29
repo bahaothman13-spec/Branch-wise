@@ -1,0 +1,225 @@
+
+/* =====================================
+   BranchWise - Stock Transfers
+   ===================================== */
+
+.stock-transfers-page {
+    color: var(--text-dark, #304746);
+    min-height: 100vh;
+    background-color: var(--background, #F7F7F2);
+}
+
+/* Page Header */
+.stock-transfers-page header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5eae7;
+}
+
+.stock-transfers-page header h1 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.stock-transfers-page .text-muted {
+    color: #71817e !important;
+}
+
+/* Cards */
+.stock-transfers-page .card {
+    border: 1px solid #e5eae7;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.stock-transfers-page .card-header {
+    border-bottom: 1px solid #e9eeeb;
+}
+
+.stock-transfers-page .card-header h2 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+/* Statistics */
+.stock-transfers-page section.row .card-body {
+    padding: 20px;
+}
+
+.stock-transfers-page section.row .card h3 {
+    color: var(--primary, #397C78);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Form */
+.stock-transfers-page .form-label {
+    color: var(--text-dark, #304746);
+    font-weight: 600;
+}
+
+.stock-transfers-page .form-control,
+.stock-transfers-page .form-select {
+    min-height: 43px;
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+    color: #304746;
+    background-color: #ffffff;
+}
+
+.stock-transfers-page textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.stock-transfers-page .form-control:focus,
+.stock-transfers-page .form-select:focus {
+    border-color: var(--primary, #397C78);
+    box-shadow: 0 0 0 0.2rem rgba(57, 124, 120, 0.15);
+}
+
+.stock-transfers-page .form-control[readonly] {
+    background-color: #f0f4f2;
+}
+
+/* Buttons */
+.stock-transfers-page .btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 9px 17px;
+}
+
+.stock-transfers-page .btn-primary {
+    background-color: var(--primary, #397C78);
+    border-color: var(--primary, #397C78);
+}
+
+.stock-transfers-page .btn-primary:hover {
+    background-color: #2e6965;
+    border-color: #2e6965;
+}
+
+.stock-transfers-page .btn-outline-primary {
+    color: var(--primary, #397C78);
+    border-color: var(--primary, #397C78);
+}
+
+.stock-transfers-page .btn-outline-primary:hover {
+    background-color: var(--primary, #397C78);
+    color: #ffffff;
+}
+
+/* Table */
+.stock-transfers-page .table {
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.stock-transfers-page .table thead th {
+    background-color: #f0f5f2;
+    color: var(--text-dark, #304746);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 14px 12px;
+    border-bottom: 1px solid #dfe8e3;
+}
+
+.stock-transfers-page .table tbody td {
+    padding: 13px 12px;
+    color: #52635f;
+    font-size: 14px;
+}
+
+.stock-transfers-page .table tbody tr:hover {
+    background-color: #f7faf8;
+}
+
+/* Status Labels */
+.transfer-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #946200;
+    background-color: #fff2cc;
+}
+
+.status-transit {
+    color: #1765a0;
+    background-color: #dceeff;
+}
+
+.status-completed {
+    color: #237345;
+    background-color: #dff3e6;
+}
+
+.status-rejected {
+    color: #a83232;
+    background-color: #fde3e3;
+}
+
+/* Empty State */
+#emptyState {
+    border-top: 1px solid #edf0ee;
+}
+
+/* Form Messages */
+#formMessage .alert {
+    border-radius: 8px;
+    margin-bottom: 0;
+}
+
+/* Modal */
+.stock-transfers-page .modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stock-transfers-page {
+        padding: 16px !important;
+    }
+
+    .stock-transfers-page header h1 {
+        font-size: 23px;
+    }
+
+    .stock-transfers-page section.row .card-body {
+        padding: 15px;
+    }
+
+    .stock-transfers-page section.row .card h3 {
+        font-size: 23px;
+    }
+
+    .stock-transfers-page .table thead th,
+    .stock-transfers-page .table tbody td {
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stock-transfers-page header {
+        align-items: flex-start !important;
+    }
+
+    .stock-transfers-page header button {
+        width: 100%;
+    }
+
+    .stock-transfers-page .btn {
+        font-size: 13px;
+    }
+}

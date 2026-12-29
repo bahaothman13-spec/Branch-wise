@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="assets/branchwise-icon.svg">
+<script src="assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BranchWise - Login</title>
+<!-- Bootstrap LTR and RTL -->
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<!-- Project CSS -->
+<link href="assets/css/core/style.css" rel="stylesheet"/>
+<link href="assets/css/core/components.css" rel="stylesheet"/>
+<link href="assets/css/pages/login.css" rel="stylesheet"/>
+<link href="assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-auth" data-ar-title="BranchWise | تسجيل الدخول" data-en-title="BranchWise | Sign in">
+<div class="login-container">
+<button class="language-button" id="language-button" type="button">
+            English
+        </button>
+<div class="login-card">
+<h1 class="brand-name">BranchWise</h1>
+<p class="login-description" data-ar="سجل الدخول إلى حسابك" data-en="Sign in to your account">
+                سجل الدخول إلى حسابك
+            </p>
+<form action="/api/auth/login" id="login-form" method="post" novalidate="">
+<!-- Email -->
+<div class="mb-3">
+<label class="form-label" data-ar="البريد الإلكتروني" data-en="Email Address" for="email">
+                        البريد الإلكتروني
+                    </label>
+<input class="form-control" data-ar-placeholder="أدخل بريدك الإلكتروني" data-en-placeholder="Enter your email" id="email" placeholder="أدخل بريدك الإلكتروني" required="" type="email"/>
+<div class="invalid-feedback" data-ar="يرجى إدخال بريد إلكتروني صحيح." data-en="Please enter a valid email address.">
+                        يرجى إدخال بريد إلكتروني صحيح.
+                    </div>
+</div>
+<!-- Password -->
+<div class="mb-3">
+<label class="form-label" data-ar="كلمة المرور" data-en="Password" for="password">
+                        كلمة المرور
+                    </label>
+<input class="form-control" data-ar-placeholder="أدخل كلمة المرور" data-en-placeholder="Enter your password" id="password" placeholder="أدخل كلمة المرور" required="" type="password"/>
+<div class="invalid-feedback" data-ar="يرجى إدخال كلمة المرور." data-en="Please enter your password.">
+                        يرجى إدخال كلمة المرور.
+                    </div>
+</div>
+<!-- Remember Me -->
+<div class="form-check mb-3">
+<input class="form-check-input" id="remember-me" type="checkbox"/>
+<label class="form-check-label" data-ar="تذكرني" data-en="Remember me" for="remember-me">
+                        تذكرني
+                    </label>
+</div>
+<!-- Login Button -->
+<button class="login-button" data-ar="تسجيل الدخول" data-en="Login" type="submit">
+                    تسجيل الدخول
+                </button>
+<!-- Message -->
+<div class="alert" id="form-message" role="alert"></div>
+</form>
+<!-- Register Link -->
+<div class="register-link">
+<span data-ar="ليس لديك حساب؟" data-en="Don't have an account?">
+                    ليس لديك حساب؟
+                </span>
+<a data-ar="إنشاء حساب" data-en="Register" href="pages/register.html">
+                    إنشاء حساب
+                </a>
+</div>
+</div>
+</div>
+<script defer="" src="assets/js/pages/login.js"></script>
+<script src="assets/js/core/api-client.js"></script>
+</body>
+</html>

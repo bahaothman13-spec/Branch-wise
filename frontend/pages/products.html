@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BranchWise - إدارة المنتجات</title>
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/layout.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<style>
+        body {
+            background: var(--bg-color, #F7F7F2);
+            color: var(--text-color, #304746);
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        .page-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-card, .content-card {
+            background: white;
+            border: 1px solid #e8eeeb;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #397C78;
+        }
+
+        .stat-label {
+            color: #73817e;
+            font-size: 14px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #eaf3f1;
+            color: #397C78;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .btn-primary {
+            background-color: #397C78;
+            border-color: #397C78;
+        }
+
+        .btn-primary:hover {
+            background-color: #2d6561;
+            border-color: #2d6561;
+        }
+
+        .table th {
+            background: #f3f7f5;
+            color: #304746;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-active {
+            background: #e2f4e9;
+            color: #21834a;
+        }
+
+        .status-inactive {
+            background: #fce8e8;
+            color: #c0392b;
+        }
+
+        .product-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #eaf3f1;
+            color: #397C78;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .filter-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-area .form-control,
+        .filter-area .form-select {
+            max-width: 240px;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 8px;
+            color: #397C78;
+        }
+
+        .action-btn.delete {
+            color: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 20px 12px;
+            }
+
+            .filter-area .form-control,
+            .filter-area .form-select {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | المنتجات" data-en-title="BranchWise | Products"><nav id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<div class="page-container">
+<!-- Page Header -->
+<div class="page-header">
+<div>
+<h2 data-ar="إدارة المنتجات" data-en="Product Management">
+                إدارة المنتجات
+            </h2>
+<p class="text-muted mb-0" data-ar="إدارة المنتجات والأسعار وحالة التوفر" data-en="Manage your products, prices and availability">
+                إدارة المنتجات والأسعار وحالة التوفر
+            </p>
+</div>
+<div class="d-flex gap-2">
+<button class="btn btn-outline-secondary" id="languageButton">English</button>
+<a class="btn btn-outline-secondary" data-ar="التصنيفات والمتغيرات" data-en="Categories &amp; variants" href="/pages/product-variants.html">التصنيفات والمتغيرات / Categories &amp; variants</a><button class="btn btn-primary" disabled="" id="bw-add-product">
+<span>+</span>
+<span data-ar="إضافة منتج" data-en="Add Product">إضافة منتج</span>
+</button>
+</div>
+</div>
+<div aria-live="polite" class="alert alert-success d-none" id="products-feedback" role="status"></div>
+<!-- Statistics -->
+<div class="row g-3 mb-4">
+<div class="col-md-4">
+<div class="stat-card">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<div class="stat-label" data-ar="إجمالي المنتجات" data-en="Total Products">
+                            إجمالي المنتجات
+                        </div>
+<div class="stat-number" id="totalProducts">0</div>
+</div>
+<div class="stat-icon">📦</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="stat-card">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<div class="stat-label" data-ar="المنتجات النشطة" data-en="Active Products">
+                            المنتجات النشطة
+                        </div>
+<div class="stat-number" id="activeProducts">0</div>
+</div>
+<div class="stat-icon">✓</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="stat-card">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<div class="stat-label" data-ar="المنتجات غير النشطة" data-en="Inactive Products">
+                            المنتجات غير النشطة
+                        </div>
+<div class="stat-number" id="inactiveProducts">0</div>
+</div>
+<div class="stat-icon">⏸</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Products Table -->
+<div class="content-card">
+<h5 class="fw-bold mb-3" data-ar="قائمة المنتجات" data-en="Products List">
+            قائمة المنتجات
+        </h5>
+<!-- Search and Filters -->
+<div class="filter-area">
+<input class="form-control" id="searchInput" data-en-placeholder="Search by name or SKU" data-ar-placeholder="البحث بالاسم أو رمز المنتج" placeholder="ابحث عن منتج أو SKU..." type="text"/>
+<select class="form-select" id="categoryFilter"></select>
+<select class="form-select" id="statusFilter">
+<option data-ar="كل الحالات" data-en="All Statuses" value="all">
+                    كل الحالات
+                </option>
+<option data-ar="نشط" data-en="Active" value="Active">نشط</option>
+<option data-ar="غير نشط" data-en="Inactive" value="Inactive">غير نشط</option>
+</select>
+</div>
+<!-- Table -->
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+<th data-ar="المنتج" data-en="Product">المنتج</th>
+<th>SKU</th>
+<th data-ar="التصنيف" data-en="Category">التصنيف</th>
+<th data-ar="السعر" data-en="Price">السعر</th>
+<th data-ar="الكمية" data-en="Quantity">الكمية</th>
+<th data-ar="الحالة" data-en="Status">الحالة</th>
+<th data-ar="الإجراءات" data-en="Actions">الإجراءات</th>
+</tr>
+</thead>
+<tbody id="productsTableBody"></tbody>
+</table>
+</div>
+<div class="text-center text-muted py-4 d-none" data-ar="لا توجد منتجات" data-en="No products found" id="emptyMessage">
+            لا توجد منتجات
+        </div>
+</div>
+</div>
+<!-- Add / Edit Product Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" data-ar="إضافة منتج جديد" data-en="Add new product" id="modalTitle">إضافة منتج جديد</h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="productForm" novalidate="">
+<input id="productId" type="hidden"/>
+<div class="bw-photo-field mb-3">
+  <label for="productImage" class="form-label" data-en="Product image (optional)" data-ar="صورة المنتج (اختياري)">Product image (optional)</label>
+  <div id="photoDrop">
+    <div id="photoPreview" class="bw-photo-tile" aria-hidden="true"></div>
+    <div class="bw-photo-info">
+      <label class="btn btn-outline-primary" for="productImage">
+        <span data-en="Choose image" data-ar="اختر صورة">Choose image</span>
+        <input class="visually-hidden" id="productImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photoHint"/>
+      </label>
+      <button type="button" id="removeImage" class="btn btn-link text-danger" data-en="Remove" data-ar="إزالة" hidden>Remove</button>
+      <small id="photoHint" data-en="Or drop a JPG, PNG or WebP here. Up to 5 MB." data-ar="أو اسحب الصورة هنا بصيغة JPG أو PNG أو WebP بحد أقصى ٥ ميغابايت.">Or drop a JPG, PNG or WebP here. Up to 5 MB.</small>
+    </div>
+  </div>
+</div>
+<p id="photoMessage" role="alert" class="text-danger small" hidden></p>
+
+<div class="mb-3">
+<label class="form-label" data-ar="اسم المنتج" data-en="Product Name">
+                            اسم المنتج
+                        </label>
+<input aria-describedby="productNameFeedback" class="form-control" id="productName" required="" type="text"/>
+<div class="invalid-feedback" data-ar="أدخل اسم المنتج." data-en="Enter a product name." id="productNameFeedback">أدخل اسم المنتج.</div>
+</div>
+<div class="mb-3">
+<label class="form-label">SKU</label>
+<input aria-describedby="productSKUFeedback" class="form-control" id="productSKU" required="" type="text"/>
+<div class="invalid-feedback" data-ar="أدخل رمز SKU." data-en="Enter a SKU." id="productSKUFeedback">أدخل رمز SKU.</div>
+</div>
+<div class="mb-3">
+<label class="form-label" data-ar="التصنيف" data-en="Category">
+                            التصنيف
+                        </label>
+<select class="form-select" id="productCategory" required=""></select>
+</div>
+<div class="row">
+<div class="col-6 mb-3">
+<label class="form-label" data-ar="السعر" data-en="Price">
+                                السعر
+                            </label>
+<input class="form-control" id="productPrice" min="0" required="" step="0.001" type="number"/>
+</div>
+<div class="col-6 mb-3">
+<label class="form-label" data-ar="سعر التكلفة" data-en="Cost price">سعر التكلفة</label>
+<input class="form-control" id="productQuantity" min="0" required="" step="0.001" type="number" value="0"/>
+</div>
+</div>
+<div class="d-flex justify-content-end gap-2">
+<button class="btn btn-secondary" data-ar="إلغاء" data-bs-dismiss="modal" data-en="Cancel" type="button">
+                            إلغاء
+                        </button>
+<button class="btn btn-primary" data-ar="حفظ المنتج" data-en="Save Product" type="submit">
+                            حفظ المنتج
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/products.js"></script></body>
+</html>

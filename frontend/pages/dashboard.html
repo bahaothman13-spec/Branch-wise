@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BranchWise - Dashboard</title>
+<link rel="stylesheet" href="../assets/css/core/ui-unified.css"/>
+<link rel="stylesheet" href="../assets/css/pages/dashboard-green.css"/>
+</head>
+<body class="bw-app" data-ar-title="BranchWise | لوحة التحكم" data-en-title="BranchWise | Dashboard"><nav aria-label="BranchWise" id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="dashboard-container">
+<!-- Header -->
+<div class="dashboard-header">
+<div>
+<h1 data-ar="لوحة التحكم" data-en="Dashboard">
+                لوحة التحكم
+            </h1>
+<p class="text-muted mb-0" data-ar="نظرة عامة على أداء المؤسسة والمخزون" data-en="Overview of business performance and inventory">
+                نظرة عامة على أداء المؤسسة والمخزون
+            </p>
+</div>
+<div class="filters">
+
+<select class="form-select filter-select" id="bw-branch-filter" data-en-aria="Branch" data-ar-aria="الفرع"></select><select class="form-select filter-select" id="periodSelect" data-en-aria="Period" data-ar-aria="الفترة">
+<option data-ar="آخر ٧ أيام" data-en="Last 7 days" value="week">آخر ٧ أيام</option>
+<option data-ar="آخر ٣٠ يومًا" data-en="Last 30 days" value="month">آخر ٣٠ يومًا</option>
+<option data-ar="آخر ٣٦٥ يومًا" data-en="Last 365 days" value="year">آخر ٣٦٥ يومًا</option>
+</select>
+<button class="btn btn-outline-secondary" id="languageButton">
+                English
+            </button>
+</div>
+</div>
+<!-- Branch Manager Notice -->
+<div class="alert alert-info d-none" id="branchNotice" hidden>
+<span data-ar="أنت تشاهد بيانات فرعك المحدد فقط." data-en="You are viewing data for your assigned branch only.">
+            أنت تشاهد بيانات فرعك المحدد فقط.
+        </span>
+</div>
+<!-- Statistics -->
+<div class="metrics">
+<div class="metric">
+<div class="dashboard-card">
+<div class="metric-body">
+<div>
+<div class="stat-title" data-ar="إجمالي المبيعات" data-en="Total Sales">
+                            إجمالي المبيعات
+                        </div>
+<div class="stat-value" id="salesValue">—</div>
+</div>
+<div class="stat-icon" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+<div class="metric">
+<div class="dashboard-card">
+<div class="metric-body">
+<div>
+<div class="stat-title" data-ar="عدد المنتجات" data-en="Total Products">
+                            عدد المنتجات
+                        </div>
+<div class="stat-value" id="productsValue">—</div>
+</div>
+<div class="stat-icon" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+<div class="metric">
+<div class="dashboard-card">
+<div class="metric-body">
+<div>
+<div class="stat-title" data-ar="مخزون منخفض" data-en="Low stock">أصناف منخفضة المخزون</div>
+<div class="stat-value text-warning" id="lowStockValue">—</div>
+</div>
+<div class="stat-icon" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+<div class="metric">
+<div class="dashboard-card">
+<div class="metric-body">
+<div>
+<div class="stat-title" data-ar="مخزون نافد" data-en="Out of stock">أصناف نفد مخزونها</div>
+<div class="stat-value text-danger" id="outStockValue">—</div>
+</div>
+<div class="stat-icon" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts and Recommendations -->
+<div class="analysis">
+<div class="sales">
+<div class="dashboard-card">
+<h3 class="section-title" data-ar="تحليل المبيعات" data-en="Sales Analysis">
+                    تحليل المبيعات
+                </h3>
+<div id="summary"></div><div class="chart-container">
+<div id="salesChart" dir="ltr"></div>
+</div>
+</div>
+</div>
+<div class="insights">
+<div class="dashboard-card">
+<h3 class="section-title" data-ar="توصيات الذكاء الاصطناعي" data-en="AI Recommendations">
+                    توصيات الذكاء الاصطناعي
+                </h3>
+<div id="bw-recommendations"></div></div>
+</div>
+</div>
+<!-- Low Stock Table -->
+<div class="dashboard-card alerts">
+<h3 class="section-title" data-ar="تنبيهات المخزون" data-en="Inventory Alerts">
+            تنبيهات المخزون
+        </h3>
+<div class="table-responsive">
+<table class="table align-middle">
+<thead>
+<tr>
+<th data-ar="اسم المنتج" data-en="Product Name">اسم المنتج</th>
+<th data-ar="رمز المنتج" data-en="SKU">رمز المنتج</th>
+<th data-ar="الكمية المتوفرة" data-en="Available Quantity">الكمية المتوفرة</th>
+<th data-ar="حالة المخزون" data-en="Stock Status">حالة المخزون</th>
+<th data-ar="الفرع" data-en="Branch">الفرع / Branch</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="dashboard-card">
+<h3 class="section-title" data-ar="المبيعات المكتملة يوميًا" data-en="Daily completed sales">المبيعات المكتملة يوميًا</h3>
+<div class="table-responsive">
+<table class="table align-middle">
+<thead><tr><th data-ar="التاريخ" data-en="Date">التاريخ / Date</th><th data-ar="عدد المبيعات" data-en="Sales count">عدد المبيعات / Sales</th><th>JOD</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</main>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/dashboard.js"></script></body>
+</html>

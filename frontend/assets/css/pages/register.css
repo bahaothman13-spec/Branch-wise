@@ -1,0 +1,44 @@
+body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px;
+        }
+
+        .brand-title {
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 30px;
+        }
+
+        .register-description {
+            color: #788482;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .register-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .language-button {
+            position: absolute;
+            top: 20px;
+            inset-inline-end: 20px;
+        }
+
+        @media (max-width: 576px) {
+            .register-card {
+                padding: 22px;
+            }
+        }

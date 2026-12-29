@@ -1,0 +1,48 @@
+.branches-page {
+  inline-size: min(100%, 92rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.branches-heading,
+.heading-actions,
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.branches-heading { margin-block-end: 1.5rem; }
+.branches-heading h1 { margin-block-end: 0.35rem; color: var(--color-primary); font-size: clamp(1.6rem, 4vw, 2.15rem); font-weight: 700; }
+.eyebrow { margin-block-end: 0.4rem; color: var(--color-secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.heading-copy { margin-block-end: 0; color: #627371; }
+.heading-actions { flex-shrink: 0; }
+
+.branches-panel { overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.75rem; background: #fff; }
+.panel-heading { padding-block: 1.1rem; padding-inline: 1.25rem; }
+.panel-heading h2 { margin-block-end: 0.2rem; color: var(--color-dark-text); font-size: 1.2rem; font-weight: 700; }
+.branches-table { min-inline-size: 58rem; }
+.branches-table thead th { background: #f0f5f3; white-space: nowrap; }
+.branch-name { display: block; font-weight: 700; }
+.branch-id { display: block; color: #71817e; font-size: 0.8rem; }
+.branch-notes { min-inline-size: 10rem; max-inline-size: 24rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.branch-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.branch-status { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 2rem; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.branch-status-active { color: #286747; background: #e3f2e9; }
+.branch-status-inactive { color: #596360; background: #e8ecea; }
+.branch-row-inactive { background: #fafbfa; color: #687471; }
+.empty-state { padding: 2.5rem 1rem; text-align: center; }
+.empty-state h3 { font-size: 1.15rem; font-weight: 700; }
+.empty-state p { color: #71817e; }
+#storage-message { margin-block-end: 1rem; }
+
+@media (max-width: 575.98px) {
+  .branches-heading { align-items: flex-start; }
+  .branches-heading h1 { font-size: 1.65rem; }
+  .heading-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+
+/* Local fallback if the upstream Bootstrap bundle cannot load. */
+#branch-form-modal:not(.show){display:none}#branch-form-modal.fallback-modal{position:fixed;inset:0;z-index:1055;background:#16243a88;overflow:auto;padding:4vh 12px}#branch-form-modal.fallback-modal .modal-dialog{max-width:580px;margin:auto}#branch-form-modal.fallback-modal .modal-content{background:white;color:#17243b;padding:18px;border-radius:10px}#branch-form-modal.fallback-modal .modal-header,#branch-form-modal.fallback-modal .modal-footer{display:flex;justify-content:space-between;gap:12px}#branch-form-modal.fallback-modal input,#branch-form-modal.fallback-modal textarea{display:block;width:100%;padding:8px;margin:5px 0 12px;border:1px solid #a3b0c5;border-radius:5px}#branch-form-modal.fallback-modal .btn-close:empty:before{content:'×'}

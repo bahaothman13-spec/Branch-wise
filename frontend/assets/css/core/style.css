@@ -1,0 +1,252 @@
+/* BranchWise shared design tokens and reusable styles. */
+:root {
+  --color-primary: #397C78;
+  --color-secondary: #6FA6A0;
+  --color-light-accent: #B8D3CE;
+  --color-background: #F7F7F2;
+  --color-dark-text: #304746;
+
+  --color-success: #2F7D58;
+  --color-success-bg: #E7F3EC;
+  --color-error: #B54747;
+  --color-error-bg: #FCECEC;
+  --color-warning: #8A641C;
+  --color-warning-bg: #FFF4D8;
+  --color-disabled: #788482;
+  --color-disabled-bg: #E8ECEA;
+  --color-border: #D5E1DE;
+
+  --font-family-base: "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Align Bootstrap's basic theme colors with BranchWise. */
+  --bs-primary: var(--color-primary);
+  --bs-secondary: var(--color-secondary);
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-dark-text);
+  --bs-font-sans-serif: var(--font-family-base);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: #285C59;
+}
+
+body {
+  min-block-size: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-dark-text);
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+}
+
+/* Use logical properties so spacing works in both LTR and RTL. */
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 600;
+  padding-block: 0.55rem;
+  padding-inline: 1rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: #2F6965;
+  --bs-btn-hover-border-color: #2F6965;
+  --bs-btn-active-bg: #285C59;
+  --bs-btn-active-border-color: #285C59;
+  --bs-btn-disabled-bg: var(--color-disabled);
+  --bs-btn-disabled-border-color: var(--color-disabled);
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--color-secondary);
+  --bs-btn-border-color: var(--color-secondary);
+  --bs-btn-color: #173B39;
+  --bs-btn-hover-bg: #5C928C;
+  --bs-btn-hover-border-color: #5C928C;
+  --bs-btn-hover-color: #fff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: #fff;
+  color: var(--color-dark-text);
+}
+
+.card-header {
+  border-block-end-color: var(--color-border);
+  background-color: #F0F5F3;
+  font-weight: 600;
+}
+
+.table {
+  --bs-table-color: var(--color-dark-text);
+  --bs-table-bg: #fff;
+  --bs-table-border-color: var(--color-border);
+  vertical-align: middle;
+}
+
+.form-control,
+.form-select {
+  border-color: #AFC4C0;
+  border-radius: 0.5rem;
+  color: var(--color-dark-text);
+  padding-block: 0.6rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgb(57 124 120 / 20%);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled);
+}
+
+.status-message {
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+.status-success {
+  border-color: #B9DDC8;
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-error {
+  border-color: #EFC3C3;
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.status-warning {
+  border-color: #EAD69D;
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-disabled {
+  border-color: #D5DDDA;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled);
+}
+
+.color-swatch {
+  min-block-size: 5.5rem;
+  border: 1px solid rgb(48 71 70 / 12%);
+  border-radius: 0.65rem;
+}
+
+.sample-panel {
+  block-size: 100%;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.section-title {
+  margin-block-end: 1rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Keep bilingual examples and controls readable on narrow screens. */
+@media (max-width: 575.98px) {
+  .color-swatch {
+    min-block-size: 4rem;
+  }
+
+  .table-responsive {
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+  }
+
+  .status-message {
+    overflow-wrap: anywhere;
+  }
+
+  .sample-panel,
+  .card-body {
+    min-inline-size: 0;
+  }
+}
+
+
+/* FE-37: shared usability and accessibility improvements. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgb(57 124 120 / 45%);
+  outline-offset: 2px;
+}
+
+button,
+.btn,
+.form-control,
+.form-select {
+  min-block-size: 2.5rem;
+}
+
+button:disabled,
+.btn:disabled,
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+img,
+video,
+svg {
+  max-inline-size: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.table-responsive {
+  max-inline-size: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 575.98px) {
+  .btn,
+  .form-control,
+  .form-select {
+    font-size: 0.95rem;
+  }
+
+  .modal-dialog {
+    margin-inline: 0.5rem;
+  }
+
+  .modal-content {
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

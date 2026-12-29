@@ -1,0 +1,185 @@
+/* Page-specific layout; shared BranchWise tokens and controls are in style.css/components.css. */
+.suppliers-page {
+  inline-size: min(100%, 78rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.suppliers-heading,
+.panel-heading,
+.heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.suppliers-heading {
+  margin-block-end: 1.5rem;
+}
+
+.eyebrow {
+  margin-block-end: 0.4rem;
+  color: var(--color-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.suppliers-heading h1 {
+  margin-block-end: 0.35rem;
+  color: var(--color-primary);
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+  font-weight: 700;
+}
+
+.heading-copy {
+  margin-block-end: 0;
+  color: #627371;
+}
+
+.heading-actions {
+  flex-shrink: 0;
+}
+
+.local-notice {
+  margin-block-end: 1.25rem;
+}
+
+.suppliers-panel {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.panel-heading {
+  padding-block: 1.1rem;
+  padding-inline: 1.25rem;
+}
+
+.panel-heading h2 {
+  margin-block-end: 0.2rem;
+  color: var(--color-dark-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.supplier-search {
+  max-inline-size: 32rem;
+  padding-block-end: 1rem;
+  padding-inline: 1.25rem;
+}
+
+.suppliers-table {
+  min-inline-size: 42rem;
+}
+
+.suppliers-table thead th {
+  background: #F0F5F3;
+  white-space: nowrap;
+}
+
+.supplier-name {
+  display: block;
+  font-weight: 700;
+}
+
+.supplier-id,
+.supplier-subtext {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: #71817F;
+  font-size: 0.82rem;
+}
+
+.supplier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.supplier-actions .btn {
+  padding-block: 0.35rem;
+  padding-inline: 0.65rem;
+}
+
+.suppliers-panel .empty-state[hidden] {
+  display: none !important;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+}
+
+.detail-item {
+  min-inline-size: 0;
+  padding-block: 0.75rem;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.detail-label {
+  display: block;
+  margin-block-end: 0.2rem;
+  color: #71817F;
+  font-size: 0.82rem;
+}
+
+.detail-value {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.purchase-heading {
+  margin-block-end: 0.75rem;
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.purchase-table {
+  min-inline-size: 34rem;
+}
+
+.purchase-empty {
+  padding-block: 1rem;
+  padding-inline: 0.75rem;
+  border: 1px dashed var(--color-border);
+  border-radius: 0.5rem;
+  color: #627371;
+}
+
+.required-mark {
+  color: var(--color-error);
+}
+
+@media (max-width: 575.98px) {
+  .suppliers-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heading-actions {
+    inline-size: 100%;
+  }
+
+  .heading-actions #add-supplier-button {
+    flex: 1;
+  }
+
+  .panel-heading,
+  .supplier-search {
+    padding-inline: 1rem;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,148 @@
+/* Reusable component examples for BranchWise. Shared brand tokens live in style.css. */
+.component-section {
+  margin-block-end: 2rem;
+}
+
+.component-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.component-btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-success);
+  --bs-btn-border-color: var(--color-success);
+  --bs-btn-hover-bg: #256747;
+  --bs-btn-hover-border-color: #256747;
+  --bs-btn-active-bg: #1D573B;
+  --bs-btn-active-border-color: #1D573B;
+}
+
+.component-btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-error);
+  --bs-btn-border-color: var(--color-error);
+  --bs-btn-hover-bg: #963939;
+  --bs-btn-hover-border-color: #963939;
+  --bs-btn-active-bg: #7C3030;
+  --bs-btn-active-border-color: #7C3030;
+}
+
+.component-search {
+  position: relative;
+}
+
+.component-search > span {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: 0.8rem;
+  color: var(--color-secondary);
+  font-size: 1.3rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.component-search .form-control {
+  padding-inline-start: 2.5rem;
+}
+
+.data-table {
+  min-inline-size: 38rem;
+}
+
+.data-table thead th {
+  background: #F0F5F3;
+  color: var(--color-dark-text);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.data-table td,
+.data-table th {
+  padding-block: 0.85rem;
+  padding-inline: 1rem;
+}
+
+.component-status {
+  display: inline-block;
+  padding-block: 0.25rem;
+  padding-inline: 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-approved {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding-block: 2rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.empty-state-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block-end: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-light-accent);
+  color: var(--color-dark-text);
+  font-size: 1.4rem;
+}
+
+.empty-state p {
+  max-inline-size: 32rem;
+  margin-block-end: 1rem;
+  color: #627371;
+}
+
+.loading-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 3rem;
+  color: var(--color-dark-text);
+}
+
+.loading-preview .spinner-border {
+  color: var(--color-primary);
+}
+
+#filtered-empty-state {
+  padding-block: 1.5rem;
+}
+
+#filtered-empty-state[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 575.98px) {
+  .component-panel {
+    padding: 1rem;
+  }
+
+  .data-table {
+    min-inline-size: 34rem;
+  }
+}
+
+.loading-preview:not(.is-loading) .spinner-border {
+  display: none;
+}

@@ -1,0 +1,275 @@
+
+body {
+    background: #F7F7F2;
+    color: #304746;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.reports-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 28px;
+}
+
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reports-header h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.report-card {
+    background: #fff;
+    border: 1px solid #e8eeeb;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0,0,0,.03);
+}
+
+.report-label {
+    color: #71817e;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.report-value {
+    font-size: 27px;
+    font-weight: 750;
+    color: #304746;
+}
+
+.report-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #e9f2ef;
+    color: #397C78;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.report-section {
+    background: #fff;
+    border: 1px solid #e8eeeb;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.03);
+}
+
+.section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.table thead th {
+    background: #f3f7f5;
+    color: #526663;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.report-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.badge-good {
+    background: #e6f5ec;
+    color: #267347;
+}
+
+.badge-low {
+    background: #fff4df;
+    color: #a86c13;
+}
+
+.badge-out {
+    background: #fdecea;
+    color: #b43d32;
+}
+
+.local-note {
+    background: #fff8e8;
+    border: 1px solid #f1dfb5;
+    color: #795b20;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.branch-comparison {
+    border-right: 4px solid #397C78;
+    padding: 12px 15px;
+    background: #f5f9f7;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+[dir="ltr"] .branch-comparison {
+    border-right: 0;
+    border-left: 4px solid #397C78;
+}
+
+.progress {
+    height: 9px;
+    background: #edf1ef;
+}
+
+.progress-bar {
+    background: #397C78;
+}
+
+.section-description {
+    color: #71817e;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 17px;
+}
+
+.report-filters {
+    padding: 20px 22px;
+}
+
+.filter-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.report-export-actions {
+    align-items: center;
+}
+
+.report-filters .form-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #526663;
+}
+
+.report-message,
+.report-empty-state {
+    border: 1px solid #f1dfb5;
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #795b20;
+    background: #fff8e8;
+    font-size: 14px;
+}
+
+.report-empty-state {
+    border-color: #d5e1de;
+    color: #526663;
+    background: #f3f7f5;
+    text-align: center;
+}
+
+.report-export-note {
+    font-size: 12px;
+}
+
+.chart-card {
+    background: #fbfcfb;
+    border: 1px solid #e8eeeb;
+    border-radius: 12px;
+    padding: 12px 10px 4px;
+    margin: 16px 0 20px;
+    overflow: hidden;
+}
+
+.report-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+    color: #71817e;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.chart-grid-line {
+    stroke: #e3ebe8;
+    stroke-width: 1;
+}
+
+.chart-axis-label {
+    fill: #71817e;
+    font-size: 12px;
+}
+
+.chart-value-label {
+    fill: #304746;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chart-bar {
+    fill: #397C78;
+}
+
+.chart-empty-label {
+    fill: #71817e;
+    font-size: 15px;
+}
+
+.branch-comparison-empty {
+    border: 1px dashed #d5e1de;
+    border-radius: 8px;
+    color: #71817e;
+    padding: 14px;
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .reports-container {
+        padding: 15px;
+    }
+
+    .report-value {
+        font-size: 22px;
+    }
+
+    .reports-header h1 {
+        font-size: 23px;
+    }
+
+    .report-filters {
+        padding: 16px;
+    }
+
+    .report-export-actions {
+        width: 100%;
+    }
+
+    .report-export-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .report-chart {
+        min-height: 190px;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BranchWise - تسجيل صاحب المؤسسة</title>
+<!-- Bootstrap -->
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<!-- Project CSS -->
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<link href="../assets/css/pages/register.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-auth" data-ar-title="BranchWise | إنشاء حساب" data-en-title="BranchWise | Create account">
+<!-- Language Button -->
+<button class="btn btn-outline-primary language-button" id="language-button" type="button">
+        English
+    </button>
+<!-- Registration Card -->
+<div class="card register-card shadow-sm">
+<div class="card-body">
+<div class="text-center mb-4">
+<h1 class="brand-title">BranchWise</h1>
+<h4 class="mt-3" data-ar="إنشاء حساب صاحب المؤسسة" data-en="Create Your Owner Account">
+                    إنشاء حساب صاحب المؤسسة
+                </h4>
+<p class="register-description" data-ar="ابدأ بإدارة مؤسستك باستخدام BranchWise" data-en="Start managing your business with BranchWise">
+                    ابدأ بإدارة مؤسستك باستخدام BranchWise
+                </p>
+</div>
+<form action="/api/auth/register" id="register-form" method="post" novalidate="">
+<!-- Owner Name -->
+<div class="mb-3">
+<label class="form-label" data-ar="اسم صاحب المؤسسة" data-en="Owner Name" for="owner-name">
+                        اسم صاحب المؤسسة
+                    </label>
+<input class="form-control" data-ar-placeholder="أدخل اسمك الكامل" data-en-placeholder="Enter your full name" id="owner-name" placeholder="أدخل اسمك الكامل" required="" type="text"/>
+<div class="invalid-feedback" data-ar="يرجى إدخال اسم صاحب المؤسسة." data-en="Please enter the owner's full name.">
+                        يرجى إدخال اسم صاحب المؤسسة.
+                    </div>
+</div>
+<!-- Business Name -->
+<div class="mb-3">
+<label class="form-label" data-ar="اسم المؤسسة" data-en="Business Name" for="business-name">
+                        اسم المؤسسة
+                    </label>
+<input class="form-control" data-ar-placeholder="أدخل اسم المؤسسة" data-en-placeholder="Enter your business name" id="business-name" placeholder="أدخل اسم المؤسسة" required="" type="text"/>
+<div class="invalid-feedback" data-ar="يرجى إدخال اسم المؤسسة." data-en="Please enter your business name.">
+                        يرجى إدخال اسم المؤسسة.
+                    </div>
+</div>
+<!-- Email -->
+<div class="mb-3">
+<label class="form-label" data-ar="البريد الإلكتروني" data-en="Email Address" for="email">
+                        البريد الإلكتروني
+                    </label>
+<input class="form-control" data-ar-placeholder="example@email.com" data-en-placeholder="example@email.com" id="email" placeholder="example@email.com" required="" type="email"/>
+<div class="invalid-feedback" data-ar="يرجى إدخال بريد إلكتروني صحيح." data-en="Please enter a valid email address.">
+                        يرجى إدخال بريد إلكتروني صحيح.
+                    </div>
+</div>
+<!-- Password -->
+<div class="mb-4">
+<label class="form-label" data-ar="كلمة المرور" data-en="Password" for="password">
+                        كلمة المرور
+                    </label>
+<input class="form-control" data-ar-placeholder="أدخل كلمة المرور" data-en-placeholder="Enter your password" id="password" minlength="8" placeholder="أدخل كلمة المرور" required="" type="password"/>
+<div class="invalid-feedback" data-ar="كلمة المرور مطلوبة ويجب أن تكون 8 أحرف على الأقل." data-en="Password is required and must be at least 8 characters.">
+                        كلمة المرور مطلوبة ويجب أن تكون 8 أحرف على الأقل.
+                    </div>
+</div>
+<!-- Submit Button -->
+<button class="btn btn-primary w-100" data-ar="إنشاء الحساب" data-en="Create Account" type="submit">
+                    إنشاء الحساب
+                </button>
+<!-- Form Message -->
+<div class="status-message status-error mt-3 d-none" id="form-message" role="alert"></div>
+</form>
+<!-- Login Link -->
+<div class="register-footer">
+<span data-ar="لديك حساب بالفعل؟" data-en="Already have an account?">
+                    لديك حساب بالفعل؟
+                </span>
+<a data-ar="تسجيل الدخول" data-en="Login" href="../index.html">
+                    تسجيل الدخول
+                </a>
+</div>
+</div>
+</div>
+<!-- JavaScript -->
+<script defer="" src="../assets/js/pages/register.js"></script>
+<script src="../assets/js/core/api-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+
+/* BranchWise - AI Decision Log */
+
+.decision-page {
+    min-height: 100vh;
+    background: var(--background, #F7F7F2);
+    color: var(--text-dark, #304746);
+}
+
+.decision-heading h1 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.decision-card {
+    border: 1px solid #e3eae7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(48, 71, 70, 0.04);
+}
+
+.decision-card .card-header {
+    background: #fff;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e8eeeb;
+}
+
+.section-title {
+    color: var(--primary, #397C78);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.decision-stat {
+    height: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e3eae7;
+    border-radius: 12px;
+}
+
+.decision-stat span {
+    display: block;
+    color: #71817c;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.decision-stat h3 {
+    color: var(--primary, #397C78);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.decision-page .form-control,
+.decision-page .form-select {
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+    min-height: 42px;
+}
+
+.decision-page textarea.form-control {
+    min-height: auto;
+}
+
+.decision-page .form-control:focus,
+.decision-page .form-select:focus {
+    border-color: var(--primary, #397C78);
+    box-shadow: 0 0 0 0.2rem rgba(57, 124, 120, 0.13);
+}
+
+.decision-page .btn-primary {
+    background: var(--primary, #397C78);
+    border-color: var(--primary, #397C78);
+}
+
+.decision-page .btn-primary:hover {
+    background: #2e6965;
+    border-color: #2e6965;
+}
+
+.decision-page .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.decision-table {
+    min-width: 750px;
+}
+
+.decision-table thead th {
+    background: #edf4f1;
+    color: #49615c;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 14px;
+}
+
+.decision-table tbody td {
+    padding: 14px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d1e7dd;
+    color: #146c43;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.decision-action-buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.decision-action-buttons .btn {
+    font-size: 12px;
+    padding: 5px 9px;
+}
+
+.decision-details-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e8eeeb;
+}
+
+.decision-details-item:last-child {
+    border-bottom: none;
+}
+
+.decision-details-item strong {
+    display: block;
+    color: var(--primary, #397C78);
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .decision-page {
+        padding: 15px !important;
+    }
+
+    .decision-heading h1 {
+        font-size: 23px;
+    }
+
+    .decision-stat {
+        padding: 15px;
+    }
+
+    .decision-stat h3 {
+        font-size: 23px;
+    }
+
+    .decision-card .card-body {
+        padding: 15px;
+    }
+}

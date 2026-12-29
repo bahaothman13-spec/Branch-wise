@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><link rel="icon" type="image/svg+xml" href="../assets/branchwise-icon.svg">
+<script src="../assets/js/core/ui-language.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="BranchWise local purchase receiving" name="description"/>
+<title>BranchWise | استلام المشتريات</title>
+<link disabled="" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" id="bootstrap-ltr" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" id="bootstrap-rtl" rel="stylesheet"/>
+<link href="../assets/css/core/style.css" rel="stylesheet"/>
+<link href="../assets/css/core/layout.css" rel="stylesheet"/>
+<link href="../assets/css/core/components.css" rel="stylesheet"/>
+<link href="../assets/css/pages/purchase-receiving.css" rel="stylesheet"/>
+<link href="../assets/css/core/navigation.css" rel="stylesheet"/>
+<link href="../assets/css/core/native-live.css" rel="stylesheet"/><link href="../assets/css/core/ui-unified.css" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/core/branchwise-green.css"/>
+</head>
+<body class="bw-green bw-app" data-ar-title="BranchWise | الاستلام" data-en-title="BranchWise | Receiving"><nav aria-label="BranchWise" id="bw-native-nav"></nav><div hidden="" id="bw-native-error" role="alert"></div>
+<main class="receiving-page container-fluid">
+<header class="page-heading">
+<div>
+<p class="eyebrow" data-ar="مساحة عمل BRANCHWISE" data-en="BRANCHWISE WORKSPACE">مساحة عمل BRANCHWISE</p>
+<h1 data-ar="استلام المشتريات" data-en="Purchase receiving">استلام المشتريات</h1>
+<p class="heading-copy" data-ar="سجّل الكميات الواصلة مقابل أمر شراء قائم." data-en="Record delivered quantities against an existing purchase order.">سجّل الكميات الواصلة مقابل أمر شراء قائم.</p>
+</div>
+<div class="heading-actions">
+<a class="btn btn-outline-primary" data-ar="العودة إلى أوامر الشراء" data-en="Back to purchase orders" href="purchase-orders.html">العودة إلى أوامر الشراء</a>
+<button aria-label="Switch language to English" class="btn btn-outline-primary" id="language-button" type="button">English</button>
+</div>
+</header>
+
+<section aria-labelledby="receiving-heading" class="receiving-panel card">
+<div class="card-header panel-heading"><div><h2 data-ar="اختر أمر شراء" data-en="Select a purchase order" id="receiving-heading">اختر أمر شراء</h2><p class="mb-0" data-ar="يمكن استلام الأوامر قيد الانتظار والمستلمة جزئياً." data-en="Pending and partially received orders can be received.">يمكن استلام الأوامر قيد الانتظار والمستلمة جزئياً.</p></div></div>
+<div class="card-body">
+<label class="form-label" data-ar="أمر الشراء" data-en="Purchase order" for="order-select">أمر الشراء</label>
+<select class="form-select" id="order-select"></select>
+<div aria-live="polite" class="order-summary" id="order-summary"></div>
+<div class="status-message d-none" id="form-message" role="status"></div>
+<div class="table-responsive">
+<table class="table table-hover align-middle receiving-table mb-0">
+<thead><tr><th data-ar="المنتج / المتغير" data-en="Product / variant">المنتج / المتغير</th><th data-ar="المطلوب" data-en="Ordered">المطلوب</th><th data-ar="المستلم حتى الآن" data-en="Received to date">المستلم حتى الآن</th><th data-ar="المتبقي" data-en="Remaining">المتبقي</th><th data-ar="استلام الآن" data-en="Receive now">استلام الآن</th></tr></thead>
+<tbody id="receiving-lines"></tbody>
+</table>
+</div>
+<div class="receipt-actions">
+<div class="user-field"><label class="form-label" data-ar="المستلم" data-en="Received by" for="received-by">المستلم</label><input class="form-control" id="received-by" maxlength="80" readonly="" required="" type="text" value=""/></div>
+<button class="btn btn-primary" data-ar="تأكيد الاستلام" data-en="Confirm receipt" id="confirm-receipt" type="button">تأكيد الاستلام</button>
+</div>
+</div>
+</section>
+<p class="backend-note" data-ar="تتحدث الكميات المتاحة عند تأكيد الاستلام." data-en="Available stock updates when you confirm receipt.">تتحدث الكميات المتاحة عند تأكيد الاستلام.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer="" src="../assets/js/core/api-client.js"></script><script defer="" src="../assets/js/core/native-common.js"></script><script defer="" src="../assets/js/pages/purchase-receiving.js"></script></body>
+</html>

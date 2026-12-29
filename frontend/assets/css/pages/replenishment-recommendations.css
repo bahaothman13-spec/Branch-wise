@@ -1,0 +1,134 @@
+
+/* BranchWise - Replenishment Recommendations */
+
+.replenishment-page {
+    min-height: 100vh;
+    background: var(--background, #F7F7F2);
+    color: var(--text-dark, #304746);
+}
+
+.replenishment-page .page-heading h1 {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.replenishment-page .card {
+    border: 1px solid #e5eae7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.replenishment-page .card-header {
+    border-bottom: 1px solid #e5eae7;
+}
+
+.replenishment-page .section-title {
+    color: var(--primary, #397C78);
+    font-weight: 700;
+}
+
+.replenishment-page .form-label {
+    color: var(--text-dark, #304746);
+    font-weight: 600;
+}
+
+.replenishment-page .form-control,
+.replenishment-page .form-select {
+    min-height: 42px;
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+}
+
+.replenishment-page .form-control:focus,
+.replenishment-page .form-select:focus {
+    border-color: var(--primary, #397C78);
+    box-shadow: 0 0 0 0.2rem rgba(57, 124, 120, 0.15);
+}
+
+.recommendation-stat-card {
+    border-top: 3px solid var(--primary, #397C78) !important;
+}
+
+.recommendation-stat-card .card-body {
+    padding: 22px;
+}
+
+.recommendation-stat-card h2 {
+    color: var(--primary, #397C78);
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.replenishment-page .table thead th {
+    background: #f0f5f2;
+    color: var(--text-dark, #304746);
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 14px;
+}
+
+.replenishment-page .table tbody td {
+    color: #52635f;
+    font-size: 14px;
+    padding: 14px;
+}
+
+.priority-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.priority-high {
+    background: #fbe5e5;
+    color: #a83232;
+}
+
+.priority-medium {
+    background: #fff1d8;
+    color: #946313;
+}
+
+.priority-low {
+    background: #e3f2e9;
+    color: #28734a;
+}
+
+.recommendation-reason {
+    min-width: 150px;
+    max-width: 240px;
+    white-space: normal;
+}
+
+.replenishment-page .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.replenishment-page .btn-primary {
+    background: var(--primary, #397C78);
+    border-color: var(--primary, #397C78);
+}
+
+.replenishment-page .btn-primary:hover {
+    background: #2e6965;
+    border-color: #2e6965;
+}
+
+@media (max-width: 768px) {
+    .replenishment-page {
+        padding: 16px !important;
+    }
+
+    .replenishment-page .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .recommendation-stat-card h2 {
+        font-size: 25px;
+    }
+}
