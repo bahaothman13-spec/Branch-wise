@@ -50,14 +50,14 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SafeArea(
           child: ListView(
             children: [
-              const DrawerHeader(
+              DrawerHeader(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.account_tree,
-                      size: 44,
-                      color: Color(0xFF397C78),
+                    Image.asset(
+                      'assets/branchwise-icon.png',
+                      height: 54,
+                      semanticLabel: 'BranchWise',
                     ),
                     SizedBox(height: 12),
                     Text(

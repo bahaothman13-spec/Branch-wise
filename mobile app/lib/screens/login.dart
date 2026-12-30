@@ -103,10 +103,10 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.account_tree_rounded,
-                    size: 56,
-                    color: Color(0xFF397C78),
+                  Image.asset(
+                    'assets/branchwise-icon.png',
+                    height: 80,
+                    semanticLabel: 'BranchWise',
                   ),
                   const SizedBox(height: 12),
                   const Text(
