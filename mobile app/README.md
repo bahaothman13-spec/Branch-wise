@@ -1,17 +1,54 @@
-# branchwise_mobile
+﻿# BranchWise Mobile
 
-A new Flutter project.
+تطبيق Flutter أصلي لأندرويد وiOS، بواجهة عربية وألوان الموقع الأخضر والفاتح.
 
-## Getting Started
+## التشغيل
 
-This project is a starting point for a Flutter application.
+من مجلد المشروع الرئيسي:
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+cd 'mobile app'
+flutter pub get
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+اختر هاتف Android موصولًا مع USB debugging أو محاكيًا. بناء iOS يحتاج macOS وXcode.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```powershell
+flutter build apk --release
+```
+
+ملف Android الناتج: `build/app/outputs/flutter-apk/app-release.apk`.
+
+قبل النشر على Google Play يلزم إعداد مفتاح توقيع إصدار خاص بك؛ إعداد Flutter الحالي يستخدم مفتاح التطوير للتجربة.
+
+## الاتصال
+
+العنوان الافتراضي هو `https://branchwise-api.onrender.com/api`، وليس `/api/health`.
+يمكن تغييره عند التشغيل:
+
+```powershell
+flutter run --dart-define=API_URL=https://branchwise-api.onrender.com/api
+```
+
+الاتصال مباشر عبر HTTPS مع التحقق من شهادة الخادم. يحتفظ التطبيق بكوكي الجلسة وCSRF في الذاكرة فقط، ويتطلب تسجيل الدخول بعد إغلاق التطبيق. لا توجد مفاتيح قاعدة بيانات أو Gemini داخل التطبيق. مشروع الموبايل مستقل عن نشر Vercel.
+
+## الوظائف
+
+- تسجيل الدخول وإنشاء حساب مالك.
+- لوحة التحكم من بيانات الخادم الحقيقية، وتحديث بالسحب.
+- البحث في المنتجات والتنقل بين صفحات النتائج.
+- سجل المبيعات ونقطة بيع بسيطة: اختيار فرع ومنتجات وكميات، تأكيد قبل الحفظ ومفتاح لمنع تكرار الطلب عند إعادة المحاولة.
+- عرض الفروع والموردين وطلبات الشراء بحسب دور المستخدم.
+- تقارير المبيعات والمخزون والفروع لآخر 30 يومًا.
+- مساعد Gemini متصل بنقطة النهاية الحالية.
+- الحساب وتسجيل الخروج.
+
+هذه نسخة أولى مبسطة. إدارة المنتجات والفروع والمستخدمين، المرتجعات والتحويلات وإدارة المشتريات التفصيلية تظل في الموقع. التطبيق لا يحتوي بيانات تجريبية ولا يعمل دون إنترنت؛ أخطاء Render أو قاعدة البيانات أو Gemini تظهر برسالة وإمكانية إعادة المحاولة. الخادم يتحقق من الصلاحيات والأسعار والمخزون عند تسجيل البيع.
+
+## التحقق
+
+```powershell
+flutter analyze
+flutter test
+```
